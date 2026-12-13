@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STARKCorps — VEGA & ORION</title>
+<title>STARKCorps — JARVIS & ULTRON</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="description" content="STARKCorps contoh kecil: S.T.A.R.K memberi perintah langsung ke VEGA dan ORION, agen STARKCorps bos.">
+<meta name="description" content="STARKCorps contoh kecil: S.T.A.R.K memberi perintah langsung ke JARVIS dan ULTRON, agen STARKCorps bos.">
 <style>
 :root{
   --bg:#0b1020; --panel:#131a30; --panel2:#18213c; --line:#263257;
@@ -84,10 +84,10 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
 <body>
 <div class="wrap">
 <header>
-  <span class="badge">VERSI BARU V3 — VEGA & ORION</span>
+  <span class="badge">VERSI BARU V4 — JARVIS & ULTRON</span>
   <p class="versi">Kalau tulisan hijau ini terlihat, bos sudah membuka versi baru. Klik tombol kuning Sambungkan di bawah.</p>
   <h1>STARK<span>Corps</span></h1>
-  <p class="sub">S.T.A.R.K ngobrol dan memberi perintah langsung ke VEGA dan ORION. Total 3 Muse, satu tempat komando.</p>
+  <p class="sub">S.T.A.R.K ngobrol dan memberi perintah langsung ke JARVIS dan ULTRON. Total 3 Muse, satu tempat komando.</p>
 </header>
 
 <nav class="tabs" aria-label="Bagian STARKCorps">
@@ -111,9 +111,9 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   </article>
 
   <article class="card akun">
-    <div class="avatar av2" aria-hidden="true">V</div>
+    <div class="avatar av2" aria-hidden="true">J</div>
     <div>
-      <h3>VEGA — Divisi Konten</h3>
+      <h3>JARVIS — Divisi Konten</h3>
       <p class="peran">Agen konten STARKCorps. Video, undangan, promosi.</p>
       <span class="status" data-status="a1"><span class="dot wait"></span>Belum terhubung</span>
       <div class="meta"><span class="chip">Divisi: Konten</span></div>
@@ -121,7 +121,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
         <a class="btn-link" href="https://muse.ai">▶ KLIK: Sambungkan — Login di muse.ai</a>
         <button class="btn-ghost" type="button" data-copy="a1">Sudah Login — Salin Perintah Tes</button>
         <button class="btn-ghost" type="button" data-confirm="a1">Saya Sudah Login Akun Ini</button>
-        <p class="kecil" data-msg="a1" role="status"></p><textarea class="tesbox" data-tes="a1" rows="6" readonly aria-label="Perintah tes VEGA"></textarea>
+        <p class="kecil" data-msg="a1" role="status"></p><textarea class="tesbox" data-tes="a1" rows="6" readonly aria-label="Perintah tes JARVIS"></textarea>
       </div>
       <ol class="steps">
         <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
@@ -133,9 +133,9 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   </article>
 
   <article class="card akun">
-    <div class="avatar av3" aria-hidden="true">O</div>
+    <div class="avatar av3" aria-hidden="true">U</div>
     <div>
-      <h3>ORION — Divisi Riset</h3>
+      <h3>ULTRON — Divisi Riset</h3>
       <p class="peran">Agen riset STARKCorps. Riset pasar, garapan, data.</p>
       <span class="status" data-status="a2"><span class="dot wait"></span>Belum terhubung</span>
       <div class="meta"><span class="chip">Divisi: Riset</span></div>
@@ -143,7 +143,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
         <a class="btn-link" href="https://muse.ai">▶ KLIK: Sambungkan — Login di muse.ai</a>
         <button class="btn-ghost" type="button" data-copy="a2">Sudah Login — Salin Perintah Tes</button>
         <button class="btn-ghost" type="button" data-confirm="a2">Saya Sudah Login Akun Ini</button>
-        <p class="kecil" data-msg="a2" role="status"></p><textarea class="tesbox" data-tes="a2" rows="6" readonly aria-label="Perintah tes ORION"></textarea>
+        <p class="kecil" data-msg="a2" role="status"></p><textarea class="tesbox" data-tes="a2" rows="6" readonly aria-label="Perintah tes ULTRON"></textarea>
       </div>
       <ol class="steps">
         <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
@@ -161,8 +161,8 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   <form class="card" id="form-perintah">
     <label for="tujuan">Kirim ke</label>
     <select id="tujuan" name="tujuan">
-      <option>VEGA — Konten</option>
-      <option>ORION — Riset</option>
+      <option>JARVIS — Konten</option>
+      <option>ULTRON — Riset</option>
       <option>Keduanya sekaligus</option>
     </select>
     <label for="prioritas">Prioritas</label>
@@ -177,7 +177,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   <div class="card">
     <h3 style="margin-bottom:10px">Antrean Perintah</h3>
     <ul class="list" id="antrean">
-      <li><div>Contoh: cek stok konten minggu ini<div class="kecil">Ke VEGA · Biasa</div></div><span class="pill warn">Menunggu</span></li>
+      <li><div>Contoh: cek stok konten minggu ini<div class="kecil">Ke JARVIS · Biasa</div></div><span class="pill warn">Menunggu</span></li>
     </ul>
   </div>
 </section>
@@ -187,8 +187,8 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   <p class="hint">Tiap akun punya wilayah kerja jelas, tidak saling tabrak.</p>
   <div class="card"><ul class="list">
     <li><div>Komando<div class="kecil">S.T.A.R.K · bagi tugas, QC, lapor bos</div></div><span class="pill ok">Aktif</span></li>
-    <li><div>Konten<div class="kecil">VEGA · video, undangan, promosi</div></div><span class="pill warn">Siap sambung</span></li>
-    <li><div>Riset<div class="kecil">ORION · riset pasar, garapan, data</div></div><span class="pill warn">Siap sambung</span></li>
+    <li><div>Konten<div class="kecil">JARVIS · video, undangan, promosi</div></div><span class="pill warn">Siap sambung</span></li>
+    <li><div>Riset<div class="kecil">ULTRON · riset pasar, garapan, data</div></div><span class="pill warn">Siap sambung</span></li>
   </ul></div>
 </section>
 
@@ -217,7 +217,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   <h2>Butuh Bos</h2>
   <p class="hint">Aksi berisiko berhenti di sini. Persetujuan hanya untuk aksi persisnya, sekali pakai, ada masa berlakunya.</p>
   <div class="card"><ul class="list">
-    <li><div>Sambungkan VEGA dan ORION<div class="kecil">Login hanya bos yang lakukan, tidak otomatis</div></div><span class="pill warn">Menunggu bos</span></li>
+    <li><div>Sambungkan JARVIS dan ULTRON<div class="kecil">Login hanya bos yang lakukan, tidak otomatis</div></div><span class="pill warn">Menunggu bos</span></li>
     <li><div>Posting publik apa pun<div class="kecil">Lihat isi persisnya dulu, baru setujui atau tolak</div></div><span class="pill lock">Izin dulu</span></li>
     <li><div>Berhenti darurat per divisi<div class="kecil">Contoh tombol, belum menghentikan akun asli</div></div><button type="button" id="kill" class="pill lock" style="cursor:pointer;min-height:44px;padding:10px 14px;font:inherit">Berhenti</button></li>
   </ul></div>
@@ -228,7 +228,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   <p class="hint">Kabar penting saja, tidak spam.</p>
   <div class="card"><ul class="list" id="notif-list">
     <li><div>STARKCorps contoh kecil dibuat<div class="kecil">Menunggu penilaian bos</div></div><span class="pill ok">Baru</span></li>
-    <li><div>VEGA dan ORION belum terhubung<div class="kecil">Sambung hanya dengan izin bos</div></div><span class="pill warn">Perhatian</span></li>
+    <li><div>JARVIS dan ULTRON belum terhubung<div class="kecil">Sambung hanya dengan izin bos</div></div><span class="pill warn">Perhatian</span></li>
   </ul></div>
 </section>
 
@@ -238,7 +238,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   <div class="card">
     <div class="toggle-row"><div>Baca data dan riset<div class="kecil">Cari info, baca halaman publik</div></div>
       <button class="switch" role="switch" aria-checked="true" aria-label="Auto approve baca data dan riset"></button></div>
-    <div class="toggle-row"><div>Kirim perintah antar akun<div class="kecil">S.T.A.R.K ke VEGA dan ORION</div></div>
+    <div class="toggle-row"><div>Kirim perintah antar akun<div class="kecil">S.T.A.R.K ke JARVIS dan ULTRON</div></div>
       <button class="switch" role="switch" aria-checked="true" aria-label="Auto approve kirim perintah antar akun"></button></div>
     <div class="toggle-row"><div>Posting publik<div class="kecil">Terkunci. Posting atas nama bos selalu izin dulu</div></div>
       <button class="switch" role="switch" aria-checked="false" aria-label="Posting publik terkunci izin bos dulu" disabled></button></div>
@@ -306,8 +306,8 @@ document.getElementById('form-perintah').addEventListener('submit',function(e){
   document.getElementById('tugas').value='';
 });
 
-var TES={a1:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu VEGA, agen STARKCorps divisi Konten. Balas persis: SIAP KONTEN. Jangan posting apa pun, jangan bayar apa pun.',
-a2:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu ORION, agen STARKCorps divisi Riset. Balas persis: SIAP RISET. Jangan posting apa pun, jangan bayar apa pun.'};
+var TES={a1:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu JARVIS, agen STARKCorps divisi Konten. Balas persis: SIAP KONTEN. Jangan posting apa pun, jangan bayar apa pun.',
+a2:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu ULTRON, agen STARKCorps divisi Riset. Balas persis: SIAP RISET. Jangan posting apa pun, jangan bayar apa pun.'};
 document.querySelectorAll('[data-tes]').forEach(function(t){t.value=TES[t.getAttribute('data-tes')];t.addEventListener('click',function(){t.select();});});
 document.querySelectorAll('.btn-link').forEach(function(a){a.addEventListener('click',function(){a.textContent='Membuka muse.ai…';});});
 document.querySelectorAll('[data-copy]').forEach(function(b){
