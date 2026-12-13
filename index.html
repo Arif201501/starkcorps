@@ -19,7 +19,7 @@ ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;bor
 ul li:last-child{border:0}.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
 .livebar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#123524;border:1px solid var(--green);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:34px;max-width:320px}.bar{flex:1;background:var(--gold);border-radius:8px 8px 0 0;min-height:6px;position:relative}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:34px;max-width:320px}.bar{flex:1;max-width:72px;background:var(--gold);border-radius:8px 8px 0 0;min-height:6px;position:relative}
 .bar span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:12px;font-weight:800}
 .barlabels{display:flex;gap:8px}.barlabels div{flex:1;text-align:center;color:var(--muted);font-size:11px}
 .toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -130,7 +130,7 @@ function render(d){DATA=d;
   else if(m>=10)notif.push({w:((d.heartbeat||{})[k]||{}).waktu,t:nama(k)+" heartbeat mati "+labelUmur(m),st:"gagal"})});
  notif.sort(function(a,b){return String(b.w||"").localeCompare(String(a.w||""))});
  document.getElementById("notif").innerHTML=notif.length?notif.slice(0,10).map(function(n){
-  return '<li><div>'+esc(n.t)+'<div class="kecil">'+jam(n.w)+'</div></div>'+pill(n.st)+'</li>'}).join(""):"<li>Tidak ada notifikasi penting.</li>";
+  return '<li><div>'+esc(n.t)+'<div class="kecil">' +(n.w?jam(n.w):'sekarang')+'</div></div>'+pill(n.st)+'</li>'}).join(""):"<li>Tidak ada notifikasi penting.</li>";
  // 8 auto approve
  var aa=d.autoapprove||{};
  var rows=[["riset","Riset & baca data publik",false],["baca_data","Baca antrean & file bersama",false],
@@ -142,7 +142,7 @@ function render(d){DATA=d;
    return '<div class="toggle"><div>'+r[1]+'<div class="kecil">'+(r[2]?"Terkunci manual bos":on?"Otomatis":"Minta izin bos")+'</div></div>'
    +'<button class="switch '+(on?"on":"")+'" data-aa="'+r[0]+'" '+(r[2]?"disabled":"")+' aria-label="'+r[1]+'"></button></div>'}).join("");
  document.querySelectorAll("[data-aa]").forEach(function(b){b.addEventListener("click",function(){
-  var cfg=Object.assign({},(DATA.autoapprove||{}));cfg[b.getAttribute("data-aa")]=!cfg[b.getAttribute("data-aa")];
+  var cfg=Object.assign({},(DATA.autoapprove||{}));cfg[b.getAttribute("data-aa")]=!cfg[b.getAttribute("data-aa")];b.disabled=true;b.title="Terkirim, menunggu sinkron";var s=document.createElement("span");s.className="kecil";s.textContent=" terkirim, tunggu sinkron";b.parentNode.appendChild(s);
   kirimIssue("[STARKCorps] Ubah auto approve",{type:"config",autoapprove:cfg});})});
  // 9 monitor
  var per=d.aktivitas_per_hari||{},hari=Object.keys(per).sort().slice(-7);
