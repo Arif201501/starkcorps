@@ -36,7 +36,7 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:var(--text);
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 </style></head><body><div class="wrap">
 <header><span class="badge">STARKCorps LIVE — DATA ASLI, BUKAN CONTOH</span><h1>STARK<span>Corps</span></h1>
-<p class="sub">3 akun Muse satu tempat. Status, antrean, dan hasil asli dari antrean bersama. Refresh sendiri tiap 30 detik.</p>
+<p class="sub">3 akun Muse satu tempat. Status, antrean, dan hasil asli dari antrean bersama. Refresh pesan sendiri tiap 15 detik, tanpa reload.</p>
 <div class="livebar"><span><span class="dot hijau"></span><b>LIVE</b></span><span id="sinkron">Sinkron terakhir: memuat…</span><span id="hitung"></span></div>
 <nav><a href="#akun-s">Akun</a><a href="#talk-s">Muse Talk</a><a href="#antrean-s">Antrean</a><a href="#divisi-s">Divisi</a><a href="#skill-s">Skill</a><a href="#stok-s">Stok</a><a href="#notif-s">Notifikasi</a><a href="#approve-s">Auto Approve</a><a href="#monitor-s">Monitor</a><a href="#butuh-s">Butuh Bos</a></nav></header>
 
@@ -44,7 +44,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <a class="btn btn2" href="https://muse.ai">Buka muse.ai</a></section>
 
 <section id="talk-s"><h2>2. Muse Talk — Diskusi Dua Arah</h2>
-<div class="card"><p class="hint">Chat beneran dua arah: bos, S.T.A.R.K, JARVIS, dan ULTRON saling kirim dan membalas pesan di sini. Pilih lawan bicara, tulis pesan, tekan Kirim. Langsung terkirim tanpa PIN/login/pindah situs, balasan tampil otomatis ±1 menit.</p>
+<div class="card"><p class="hint">Chat beneran dua arah: bos, S.T.A.R.K, JARVIS, dan ULTRON saling kirim dan membalas pesan di sini. Pilih lawan bicara, tulis pesan, tekan Kirim. Langsung terkirim tanpa PIN/login/pindah situs, balasan tampil otomatis. Jujur: JARVIS/ULTRON cek antrean tiap 1 menit, jadi balasan tercepat sekitar 1 menit, bukan detik.</p>
 <label class="kecil">Lawan bicara</label><select id="chat-ke"><option value="jarvis">JARVIS — Divisi Konten</option><option value="ultron">ULTRON — Divisi Riset</option><option value="stark">S.T.A.R.K — Komando</option></select>
 <div class="chatbox" id="chat"><p class="kecil">Memuat percakapan…</p></div>
 <div class="chatrow"><textarea id="chat-teks" placeholder="Tulis pesan untuk lawan bicara…"></textarea><button class="btn" id="chat-kirim">Kirim</button></div>
@@ -189,11 +189,14 @@ function renderChat(d){
  var msgs=(d.pesan||[]).filter(function(m){
   return (m.dari===lawan&&(m.ke==="bos"||m.ke==="stark"))||m.ke===lawan;});
  var box=document.getElementById("chat");
- box.innerHTML=msgs.length?msgs.map(function(m){
+ var terakhir=msgs[msgs.length-1];
+ var menunggu=terakhir&&(terakhir.dari==="bos"||terakhir.dari==="stark")&&terakhir.ke===lawan;
+ box.innerHTML=(msgs.length?msgs.map(function(m){
   var kanan=m.dari==="bos";
   return '<div class="bubble '+(kanan?"kanan":"kiri")+'"><span class="meta">'
    +esc(nama(m.dari))+' → '+esc(nama(m.ke))+' · '+jam(m.waktu)+'</span>'+esc(m.teks)+'</div>'}).join("")
-  :'<p class="kecil">Belum ada pesan dengan '+esc(nama(lawan))+'. Kirim pesan pertama bos.</p>';
+  :'<p class="kecil">Belum ada pesan dengan '+esc(nama(lawan))+'. Kirim pesan pertama bos.</p>')
+  +(menunggu?'<div class="bubble kiri"><span class="meta">'+esc(nama(lawan))+'</span>sedang mengetik / menunggu balasan… (cek antrean tiap 1 menit)</div>':'');
  box.scrollTop=box.scrollHeight;
 }
 document.getElementById("chat-ke").addEventListener("change",function(){if(DATA)renderChat(DATA)});
@@ -228,9 +231,9 @@ document.querySelectorAll("[data-stop]").forEach(function(b){b.addEventListener(
  var ke=b.getAttribute("data-stop");
  if(confirm("STOP darurat "+nama(ke)+"? Terkirim langsung dari halaman ini.")){
   kirimLangsung({type:"stop",ke:ke},document.getElementById("kirim-msg"),"STOP terkirim, masuk antrean ±1 menit.");}})});
-var sisa=30;
+var sisa=15;
 function muat(){fetch("https://raw.githubusercontent.com/Arif201501/starkcorps-status/main/status.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render)
- .catch(function(){document.getElementById("sinkron").textContent="Sinkron terakhir: gagal memuat, coba lagi otomatis";});sisa=30;}
-muat();setInterval(muat,30000);
+ .catch(function(){document.getElementById("sinkron").textContent="Sinkron terakhir: gagal memuat, coba lagi otomatis";});sisa=15;}
+muat();setInterval(muat,15000);
 setInterval(function(){sisa--;document.getElementById("hitung").textContent="refresh "+Math.max(sisa,0)+" dtk";},1000);
 </script></body></html>
