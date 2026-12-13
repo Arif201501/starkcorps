@@ -19,7 +19,7 @@ ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;bor
 ul li:last-child{border:0}.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
 .livebar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#123524;border:1px solid var(--green);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}.bar{flex:1;background:var(--gold);border-radius:8px 8px 0 0;min-height:6px;position:relative}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:34px;max-width:320px}.bar{flex:1;background:var(--gold);border-radius:8px 8px 0 0;min-height:6px;position:relative}
 .bar span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:12px;font-weight:800}
 .barlabels{display:flex;gap:8px}.barlabels div{flex:1;text-align:center;color:var(--muted);font-size:11px}
 .toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -104,7 +104,7 @@ function render(d){DATA=d;
   var last=cmds.filter(function(c){return c.ke===k})[0];
   return '<article class="card"><h3><span class="dot '+warna+'"></span>'+AGEN[k][0]+' — '+AGEN[k][1]+'</h3>'
    +'<p class="kecil">'+esc(AGEN[k][2])+'. '+esc(a.catatan||"")+'</p>'
-   +'<span class="status '+cls+'">'+teks+'</span> <span class="kecil">heartbeat '+labelUmur(m)+' ('+jam(a.waktu)+')</span>'
+   +'<span class="status '+cls+'">'+teks+'</span> <span class="kecil">'+(m==null?"belum ada heartbeat":"heartbeat "+labelUmur(m)+" ("+jam(a.waktu)+")")+'</span>'
    +(last?'<p class="kecil">Tugas terakhir: '+esc(last.tugas.slice(0,140))+' ('+esc(last.status)+')</p>':'<p class="kecil">Belum ada tugas.</p>')+'</article>'}).join("");
  // 2 talk + 3 antrean
  document.getElementById("talk").innerHTML=cmds.length?cmds.slice(0,8).map(function(c){return barisPerintah(c,true)}).join(""):"<li>Belum ada perintah.</li>";
@@ -117,7 +117,7 @@ function render(d){DATA=d;
   return '<article class="card"><h3>'+AGEN[k][1]+' — '+AGEN[k][0]+'</h3><p class="kecil">Wilayah: '+esc(AGEN[k][2])+'</p>'
    +'<span class="status ok">'+selesai+' selesai</span> <span class="status wait">'+aktif+' aktif/menunggu</span></article>'}).join("");
  // 6 stok konten
- var stok=cmds.filter(function(c){return c.ke==="jarvis"&&c.status==="selesai"&&c.hasil});
+ var stok=cmds.filter(function(c){return c.ke==="jarvis"&&c.status==="selesai"&&c.hasil&&!/^TES |TES SAMBUNGAN|SIAP KONTEN|menolak upload/i.test(c.tugas+" "+c.hasil)});
  document.getElementById("stok").innerHTML=stok.length?stok.map(function(c){
   return '<li><div><b>'+esc(c.tugas.slice(0,90))+'</b><div class="kecil">'+esc(c.hasil)+'</div><div class="kecil">'+jam(c.selesai||c.dibuat)+'</div></div>'+pill("stok")+'</li>'}).join("")
   :"<li>Belum ada stok konten selesai.</li>";
@@ -163,9 +163,9 @@ function render(d){DATA=d;
    +'<button class="btn btnstop" data-reject="'+esc(c.id)+'">Tolak</button></div></div>'+pill(c.status)+'</li>'}).join("")
   :"<li>Tidak ada yang menunggu keputusan bos.</li>";
  document.querySelectorAll("[data-approve]").forEach(function(b){b.addEventListener("click",function(){
-  kirimIssue("[STARKCorps] Setujui "+b.getAttribute("data-approve"),{type:"approve",target:b.getAttribute("data-approve")})})});
+  b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimIssue("[STARKCorps] Setujui "+b.getAttribute("data-approve"),{type:"approve",target:b.getAttribute("data-approve")})})});
  document.querySelectorAll("[data-reject]").forEach(function(b){b.addEventListener("click",function(){
-  kirimIssue("[STARKCorps] Tolak "+b.getAttribute("data-reject"),{type:"reject",target:b.getAttribute("data-reject")})})});
+  b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimIssue("[STARKCorps] Tolak "+b.getAttribute("data-reject"),{type:"reject",target:b.getAttribute("data-reject")})})});
 }
 // 5 skill
 document.getElementById("skill").innerHTML=Object.keys(SKILL).map(function(k){
