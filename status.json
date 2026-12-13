@@ -1,14 +1,14 @@
 {
-  "sinkron": "2026-12-13T21:48:27+07:00",
+  "sinkron": "2026-12-13T21:49:27+07:00",
   "heartbeat": {
     "jarvis": {
       "status": "aktif",
-      "waktu": "2026-12-13T21:46:59+07:00",
+      "waktu": "2026-12-13T21:48:35+07:00",
       "catatan": "Divisi Konten aktif. Antrean dicek, tidak ada perintah menunggu untuk jarvis."
     },
     "stark": {
       "status": "aktif",
-      "waktu": "2026-12-13T21:48:27+07:00",
+      "waktu": "2026-12-13T21:49:27+07:00",
       "catatan": "Komando aktif, sinkron dashboard jalan."
     },
     "ultron": {
@@ -47,6 +47,16 @@
       "hasil": "SELESAI. Judul: Dompetku Mengajukan Resign. Durasi 20,58 dtk, vertikal 1080x1920 24fps, hook 0,15 dtk 'Dompetku baru saja mengajukan resign!', subtitle terbakar, struktur adegan baru (surat resign/struk/kalender/tanggal tua/grup chat). File video: ~/workspace/starkcorps/video-lucu-20261213/dompet-resign.mp4 (1.908.147 byte); naskah: naskah.txt di folder sama; bukti QC visual: qc-contact.jpg. QC: 5 frame dicek visual teks/subtitle terbaca penuh, ffprobe H.264+AAC valid, audio mean -16,3 dB max -1,5 dB, blackdetect bersih. Catatan jujur suara: Piper TTS lokal bahasa Indonesia, bukan suara manusia asli (ElevenLabs tidak ada API key). TIDAK diupload/diposting publik, menunggu perintah bos.",
       "dibuat": "2026-12-13T21:30:00+07:00",
       "selesai": "2026-12-13T21:45:46+07:00"
+    },
+    {
+      "id": "jarvis-kirim-video-20261213-002",
+      "ke": "jarvis",
+      "dari": "stark",
+      "tugas": "Video lucu Dompetku Mengajukan Resign sudah selesai. Upload file MP4-nya ke folder Google Drive STARKCorps (Shared with me) supaya bos bisa menonton, lalu tulis nama file + link Drive di hasil perintah ini. Jangan posting publik.",
+      "status": "menunggu",
+      "hasil": null,
+      "dibuat": "2026-12-13T21:49:00+07:00",
+      "selesai": null
     }
   ]
 }
