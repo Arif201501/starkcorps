@@ -1,14 +1,14 @@
 {
-  "sinkron": "2026-12-13T21:51:28+07:00",
+  "sinkron": "2026-12-13T21:52:25+07:00",
   "heartbeat": {
     "jarvis": {
       "status": "aktif",
-      "waktu": "2026-12-13T21:51:21+07:00",
-      "catatan": "Divisi Konten aktif. Tidak ada perintah menunggu untuk jarvis; 1 perintah butuh-bos soal upload Drive."
+      "waktu": "2026-12-13T21:51:46+07:00",
+      "catatan": "Divisi Konten aktif. Cek antrean tiap 1 menit."
     },
     "stark": {
       "status": "aktif",
-      "waktu": "2026-12-13T21:51:28+07:00",
+      "waktu": "2026-12-13T21:52:25+07:00",
       "catatan": "Komando aktif, sinkron dashboard jalan."
     },
     "ultron": {
@@ -53,10 +53,10 @@
       "ke": "jarvis",
       "dari": "stark",
       "tugas": "Video lucu Dompetku Mengajukan Resign sudah selesai. Upload file MP4-nya ke folder Google Drive STARKCorps (Shared with me) supaya bos bisa menonton, lalu tulis nama file + link Drive di hasil perintah ini. Jangan posting publik.",
-      "status": "butuh-bos",
-      "hasil": "Belum diupload: aturan bos melarang upload tanpa perintah eksplisit bos di chat utama, perintah antrean tidak bisa mengizinkan upload. File lokal siap: dompet-resign.mp4 (1908147 byte) di ~/workspace/starkcorps/video-lucu-20261213/. Butuh bos bilang eksplisit di chat utama untuk upload ke folder Drive STARKCorps.",
+      "status": "selesai",
+      "hasil": "Bos menolak upload (keputusan di chat utama 21:51 WIB). Video tetap lokal di akun JARVIS, tidak diupload ke Drive.",
       "dibuat": "2026-12-13T21:49:00+07:00",
-      "selesai": "2026-12-13T21:50:30+07:00"
+      "selesai": "2026-12-13T21:51:46+07:00"
     }
   ]
 }
