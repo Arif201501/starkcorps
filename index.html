@@ -38,10 +38,9 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <a class="btn btn2" href="https://muse.ai">Buka muse.ai</a></section>
 
 <section id="talk-s"><h2>2. Muse Talk — Kirim Perintah</h2>
-<div class="card"><p class="hint">Tulis perintah, pilih tujuan, isi PIN bos, tekan Kirim. Langsung terkirim dari halaman ini, tanpa pindah situs dan tanpa login. Perintah masuk antrean ±1 menit. PIN salah = perintah ditolak sinkron.</p>
+<div class="card"><p class="hint">Tulis perintah, pilih tujuan, tekan Kirim. Langsung terkirim dari halaman ini, tanpa PIN, tanpa login, tanpa pindah situs. Perintah masuk antrean ±1 menit.</p>
 <label class="kecil">Tujuan</label><select id="ke"><option value="jarvis">JARVIS — Divisi Konten</option><option value="ultron">ULTRON — Divisi Riset</option><option value="stark">S.T.A.R.K — Komando</option></select>
 <label class="kecil">Perintah</label><textarea id="tugas" placeholder="Contoh: bikin video lucu 20 detik, jangan upload dulu"></textarea>
-<label class="kecil">PIN bos (6 digit, pengaman kirim)</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••">
 <button class="btn" id="kirim">Kirim Perintah</button><p class="kecil" id="kirim-msg"></p></div>
 <p class="hint">Percakapan antar divisi terbaru:</p><div class="card"><ul id="talk"><li>Memuat…</li></ul></div></section>
 
@@ -57,12 +56,12 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 
 <section id="approve-s"><h2>8. Auto Approve &amp; Berhenti Darurat</h2>
 <div class="card" id="autoapprove"></div>
-<div class="card"><h3>Berhenti darurat per divisi</h3><p class="hint">Menulis perintah STOP asli ke antrean lewat jalur langsung yang sama. Isi PIN di form Muse Talk dulu.</p>
+<div class="card"><h3>Berhenti darurat per divisi</h3><p class="hint">Menulis perintah STOP asli ke antrean lewat jalur langsung yang sama, tanpa PIN.</p>
 <div class="btnrow"><button class="btn btnstop" data-stop="jarvis">STOP JARVIS</button><button class="btn btnstop" data-stop="ultron">STOP ULTRON</button></div></div></section>
 
 <section id="monitor-s"><h2>9. Monitor Sesi</h2><div class="card"><p class="hint">Grafik jumlah perintah asli per hari dari antrean. Bukan angka contoh.</p><div id="monitor"></div></div></section>
 
-<section id="butuh-s"><h2>10. Butuh Bos</h2><p class="hint">Perintah berstatus butuh-bos. Setujui = kembali dikerjakan, Tolak = dibatalkan. Keduanya terkirim langsung dari halaman ini. Isi PIN di form Muse Talk dulu.</p><div class="card"><ul id="butuh"><li>Memuat…</li></ul></div></section>
+<section id="butuh-s"><h2>10. Butuh Bos</h2><p class="hint">Perintah berstatus butuh-bos. Setujui = kembali dikerjakan, Tolak = dibatalkan. Keduanya terkirim langsung dari halaman ini, tanpa PIN.</p><div class="card"><ul id="butuh"><li>Memuat…</li></ul></div></section>
 
 <section><h2>Setup Sekali (kalau belum terhubung)</h2>
 <article class="card"><h3>JARVIS — Konten</h3><ol><li>Login akun JARVIS di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share, ada di Shared with me.</li><li>Salin paket, tempel sekali di chat JARVIS. Dia balas SIAP KONTEN.</li></ol>
@@ -71,7 +70,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <button class="btn" data-copy="ultron">Salin Paket Setup ULTRON</button><p class="kecil" data-msg="ultron"></p><textarea readonly class="paket" data-text="ultron"></textarea></article></section>
 
 <section><h2>Jujur: yang belum bisa</h2><div class="card"><ul>
-<li><div>Kirim perintah langsung dari dashboard<div class="kecil">Bisa, dengan PIN bos. Tanpa PIN yang benar sinkron menolak perintahnya. PIN tidak ditanam di halaman ini.</div></div><span class="pill ok">Bisa</span></li>
+<li><div>Kirim perintah langsung dari dashboard<div class="kecil">Bisa, langsung tanpa PIN sesuai perintah bos. Siapa pun yang tahu link ini bisa kirim perintah, jadi jangan sebar linknya.</div></div><span class="pill ok">Bisa</span></li>
 <li><div>Login/OTP/pembayaran otomatis<div class="kecil">Sengaja tidak bisa. Selalu manual bos.</div></div><span class="pill lock">Terkunci</span></li></ul></div></section>
 <footer>STARKCorps · Data asli antrean Drive · Tanpa APK orang, tanpa simpan password/token/cookie</footer></div>
 <script>
@@ -89,17 +88,14 @@ function barisPerintah(c,hasil){return '<li><div><b>'+esc(nama(c.dari))+' → '+
  +(hasil&&c.hasil?'<div class="kecil">Hasil: '+esc(c.hasil)+'</div>':'')
  +'<div class="kecil">'+esc(c.id)+' · '+jam(c.dibuat)+(c.selesai?' · selesai '+jam(c.selesai):'')+'</div></div>'+pill(c.status)+'</li>'}
 var INBOX="https://webhook.site/2231e621-7544-4ea2-b7d4-64edf0551bda";
-function ambilPin(){return (document.getElementById("pin").value||"").trim()}
 function kirimLangsung(payload,msg,sukses){
- var pin=ambilPin();
- if(!/^\d{6}$/.test(pin)){if(msg)msg.textContent="Isi PIN 6 digit dulu bos, di form Muse Talk di atas.";document.getElementById("pin").focus();document.getElementById("talk-s").scrollIntoView({behavior:"smooth"});return Promise.resolve(false)}
- payload.pin=pin;payload.client_id=Date.now()+"-"+Math.random().toString(36).slice(2,8);
+payload.client_id=Date.now()+"-"+Math.random().toString(36).slice(2,8);
  var url=(DATA&&DATA.inbox_url);
  if(!url){if(msg)msg.textContent="Status belum termuat, tunggu beberapa detik lalu tekan Kirim lagi.";return Promise.resolve(false)}
  if(msg)msg.textContent="Mengirim…";
  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
   .then(function(r){if(!r.ok)throw new Error(r.status);
-   if(msg)msg.textContent=sukses||"Terkirim. Sinkron memverifikasi PIN ±1 menit; kalau PIN benar perintah tampil di Antrean di bawah.";
+   if(msg)msg.textContent=sukses||"Terkirim. Perintah tampil di Antrean di bawah ±1 menit.";
    return true})
   .catch(function(){if(msg)msg.textContent="Gagal terkirim, cek koneksi lalu tekan Kirim lagi.";return false});
 }
@@ -148,13 +144,13 @@ function render(d){DATA=d;
   ["tulis_hasil","Tulis hasil ke antrean",false],["posting","Posting publik",true],
   ["pembayaran","Pembayaran / beli",true],["password_otp","Password / OTP",true]];
  document.getElementById("autoapprove").innerHTML="<h3>Auto approve per kategori</h3>"
-  +'<p class="hint">Tiga kategori aman bisa bos ubah (tersimpan asli di antrean lewat jalur langsung ber-PIN). Tiga terakhir terkunci manual bos, tidak bisa dibuka dari dashboard.</p>'
+  +'<p class="hint">Tiga kategori aman bisa bos ubah (tersimpan asli di antrean lewat jalur langsung). Tiga terakhir terkunci manual bos, tidak bisa dibuka dari dashboard.</p>'
   +rows.map(function(r){var on=!!aa[r[0]];
    return '<div class="toggle"><div>'+r[1]+'<div class="kecil">'+(r[2]?"Terkunci manual bos":on?"Otomatis":"Minta izin bos")+'</div></div>'
    +'<button class="switch '+(on?"on":"")+'" data-aa="'+r[0]+'" '+(r[2]?"disabled":"")+' aria-label="'+r[1]+'"></button></div>'}).join("");
  document.querySelectorAll("[data-aa]").forEach(function(b){b.addEventListener("click",function(){
   var cfg=Object.assign({},(DATA.autoapprove||{}));cfg[b.getAttribute("data-aa")]=!cfg[b.getAttribute("data-aa")];b.disabled=true;b.title="Terkirim, menunggu sinkron";var s=document.createElement("span");s.className="kecil";s.textContent=" terkirim, tunggu sinkron";b.parentNode.appendChild(s);
-  kirimLangsung({type:"config",autoapprove:cfg},document.getElementById("kirim-msg"),"Pengaturan terkirim, menunggu verifikasi PIN sinkron ±1 menit.");})});
+  kirimLangsung({type:"config",autoapprove:cfg},document.getElementById("kirim-msg"),"Pengaturan terkirim, masuk sinkron ±1 menit.");})});
  // 9 monitor
  var per=d.aktivitas_per_hari||{},hari=Object.keys(per).sort().slice(-7);
  var maks=Math.max.apply(null,hari.map(function(h){return per[h]}).concat([1]));
@@ -174,9 +170,9 @@ function render(d){DATA=d;
    +'<button class="btn btnstop" data-reject="'+esc(c.id)+'">Tolak</button></div></div>'+pill(c.status)+'</li>'}).join("")
   :"<li>Tidak ada yang menunggu keputusan bos.</li>";
  document.querySelectorAll("[data-approve]").forEach(function(b){b.addEventListener("click",function(){
-  b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimLangsung({type:"approve",target:b.getAttribute("data-approve")},document.getElementById("kirim-msg"),"Persetujuan terkirim, menunggu verifikasi PIN sinkron ±1 menit.")})});
+  b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimLangsung({type:"approve",target:b.getAttribute("data-approve")},document.getElementById("kirim-msg"),"Persetujuan terkirim, masuk sinkron ±1 menit.")})});
  document.querySelectorAll("[data-reject]").forEach(function(b){b.addEventListener("click",function(){
-  b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimLangsung({type:"reject",target:b.getAttribute("data-reject")},document.getElementById("kirim-msg"),"Penolakan terkirim, menunggu verifikasi PIN sinkron ±1 menit.")})});
+  b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimLangsung({type:"reject",target:b.getAttribute("data-reject")},document.getElementById("kirim-msg"),"Penolakan terkirim, masuk sinkron ±1 menit.")})});
 }
 // 5 skill
 document.getElementById("skill").innerHTML=Object.keys(SKILL).map(function(k){
@@ -201,7 +197,7 @@ document.getElementById("kirim").addEventListener("click",function(){
 document.querySelectorAll("[data-stop]").forEach(function(b){b.addEventListener("click",function(){
  var ke=b.getAttribute("data-stop");
  if(confirm("STOP darurat "+nama(ke)+"? Terkirim langsung dari halaman ini.")){
-  kirimLangsung({type:"stop",ke:ke},document.getElementById("kirim-msg"),"STOP terkirim, menunggu verifikasi PIN sinkron ±1 menit.");}})});
+  kirimLangsung({type:"stop",ke:ke},document.getElementById("kirim-msg"),"STOP terkirim, masuk antrean ±1 menit.");}})});
 var sisa=30;
 function muat(){fetch("https://raw.githubusercontent.com/Arif201501/starkcorps-status/main/status.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render)
  .catch(function(){document.getElementById("sinkron").textContent="Sinkron terakhir: gagal memuat, coba lagi otomatis";});sisa=30;}
