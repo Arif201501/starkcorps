@@ -47,7 +47,7 @@ var AGEN={stark:["S.T.A.R.K","Komando"],jarvis:["JARVIS","Divisi Konten"],ultron
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function umur(w){if(!w)return null;var t=new Date(w);if(isNaN(t))return null;return (Date.now()-t.getTime())/60000}
 function labelUmur(m){if(m==null)return"belum ada heartbeat";if(m<1)return"baru saja";if(m<60)return Math.round(m)+" menit lalu";return Math.round(m/60)+" jam lalu"}
-function jam(w){if(!w)return"-";var t=new Date(w);return isNaN(t)?esc(w):t.toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB"}
+function jam(w){if(!w)return"-";var t=new Date(w);return isNaN(t)?esc(w):t.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB"}
 function render(d){
  document.getElementById("sinkron").textContent="Sinkron terakhir: "+jam(d.sinkron);
  var h="";
