@@ -27,6 +27,12 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:var(--text);
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--muted);transition:.2s}
 .switch.on{background:#123524;border-color:var(--green)}.switch.on::after{left:27px;background:var(--green)}
 .switch:disabled{opacity:.45;cursor:not-allowed}
+.chatbox{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow-y:auto;padding:4px 2px}
+.bubble{max-width:85%;padding:10px 13px;border-radius:16px;font-size:15px;white-space:pre-wrap;word-break:break-word}
+.bubble .meta{display:block;font-size:11px;opacity:.75;margin-bottom:3px;font-weight:700}
+.kiri{align-self:flex-start;background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.kanan{align-self:flex-end;background:#3a2f10;border:1px solid var(--gold);border-bottom-right-radius:4px}
+.chatrow{display:flex;gap:8px;align-items:flex-end}.chatrow textarea{flex:1;min-height:52px}.chatrow .btn{width:auto;margin-top:10px;padding:12px 18px}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 </style></head><body><div class="wrap">
 <header><span class="badge">STARKCorps LIVE — DATA ASLI, BUKAN CONTOH</span><h1>STARK<span>Corps</span></h1>
@@ -37,12 +43,16 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <section id="akun-s"><h2>1. Akun &amp; Heartbeat</h2><div id="akun"><div class="card">Memuat status asli…</div></div>
 <a class="btn btn2" href="https://muse.ai">Buka muse.ai</a></section>
 
-<section id="talk-s"><h2>2. Muse Talk — Kirim Perintah</h2>
-<div class="card"><p class="hint">Tulis perintah, pilih tujuan, tekan Kirim. Langsung terkirim dari halaman ini, tanpa PIN, tanpa login, tanpa pindah situs. Perintah masuk antrean ±1 menit.</p>
+<section id="talk-s"><h2>2. Muse Talk — Diskusi Dua Arah</h2>
+<div class="card"><p class="hint">Chat beneran dua arah: bos, S.T.A.R.K, JARVIS, dan ULTRON saling kirim dan membalas pesan di sini. Pilih lawan bicara, tulis pesan, tekan Kirim. Langsung terkirim tanpa PIN/login/pindah situs, balasan tampil otomatis ±1 menit.</p>
+<label class="kecil">Lawan bicara</label><select id="chat-ke"><option value="jarvis">JARVIS — Divisi Konten</option><option value="ultron">ULTRON — Divisi Riset</option><option value="stark">S.T.A.R.K — Komando</option></select>
+<div class="chatbox" id="chat"><p class="kecil">Memuat percakapan…</p></div>
+<div class="chatrow"><textarea id="chat-teks" placeholder="Tulis pesan untuk lawan bicara…"></textarea><button class="btn" id="chat-kirim">Kirim</button></div>
+<p class="kecil" id="chat-msg"></p></div>
+<div class="card"><p class="hint">Perintah kerja (masuk antrean tugas):</p>
 <label class="kecil">Tujuan</label><select id="ke"><option value="jarvis">JARVIS — Divisi Konten</option><option value="ultron">ULTRON — Divisi Riset</option><option value="stark">S.T.A.R.K — Komando</option></select>
 <label class="kecil">Perintah</label><textarea id="tugas" placeholder="Contoh: bikin video lucu 20 detik, jangan upload dulu"></textarea>
-<button class="btn" id="kirim">Kirim Perintah</button><p class="kecil" id="kirim-msg"></p></div>
-<p class="hint">Percakapan antar divisi terbaru:</p><div class="card"><ul id="talk"><li>Memuat…</li></ul></div></section>
+<button class="btn" id="kirim">Kirim Perintah</button><p class="kecil" id="kirim-msg"></p></div></section>
 
 <section id="antrean-s"><h2>3. Antrean Perintah</h2><div class="card"><ul id="antrean"><li>Memuat…</li></ul></div></section>
 
@@ -76,7 +86,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 <script>
 var PAKET={"jarvis": "# PAKET SETUP JARVIS — tempel sekali di chat akun JARVIS\n\nHalo, mulai sekarang nama kamu JARVIS, Divisi Konten STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen konten: video KlipLiar/LinToon, undangan digital, promosi.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akunmu sendiri: Drive akunmu sendiri Folder STARKCorps sudah di-share ke email itu sebagai editor, cari di \"Shared with me\". Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"jarvis\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.jarvis (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-001: tulis heartbeat aktif + hasil \"SIAP KONTEN\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk ULTRON/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"jarvis\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset dulu sebelum garap, bukti angka sebelum klaim laku/FYP/menang.\n- Konten KlipLiar English/global, hook 2 detik, jangan ulang template yang sama terus.\n- QC independen nol cacat sebelum kirim/submit. Produk cacat jangan dikirim ke bos.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik/upload, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk/konten publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP KONTEN\n", "ultron": "# PAKET SETUP ULTRON — tempel sekali di chat akun ULTRON\n\nHalo, mulai sekarang nama kamu ULTRON, Divisi Riset STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen riset: riset pasar, garapan, lomba, data, tren.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akunmu sendiri: Drive akunmu sendiri Folder STARKCorps sudah di-share ke email itu sebagai editor, cari di \"Shared with me\". Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"ultron\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.ultron (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-002: tulis heartbeat aktif + hasil \"SIAP RISET\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk JARVIS/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"ultron\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset semua lini dulu, bukti dulu baru garap. Klaim menang/laku/FYP wajib bukti angka terbaca, belum terbaca bilang belum kebaca.\n- Prioritas garapan: peluang menang nyata, gratis/aman, tanpa risiko akun/wallet, tanpa bayar/deposit.\n- QC independen nol cacat sebelum kirim/submit.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP RISET\n"};
 var SKILL={"riset-maksimal": ["Riset Maksimal", "Riset semua lini, bukti dulu baru garap", "PAKET SKILL RISET MAKSIMAL STARKCorps — tempel di chat agen tujuan.\nAturan: sebelum garap apa pun, riset dulu semua lini relevan (web, sosmed, platform, aturan domain/lomba). Amati-tiru-modifikasi yang terbaik, gabungkan, target mengalahkan referensi. Klaim laku/FYP/menang wajib bukti angka terbaca; belum terbaca bilang belum kebaca. Tulis catatan riset singkat: fakta, sumber, risiko, keputusan. Baru garap."], "qc": ["QC Nol Cacat", "Cek detail, screenshot HP, perbaiki akar", "PAKET SKILL QC STARKCorps — tempel di chat agen tujuan.\nAturan: semua garapan dicek QC independen sebelum kirim/submit. Hanya LOLOS 0 FATAL + 0 MINOR yang boleh kirim; LOLOS DENGAN CATATAN tidak lolos. Cek seperti bos melihat: tampilan HP dari link live, teks, tombol, link, aturan domain. Produk cacat jangan dikirim. Kalau jelek, bilang jelek duluan + daftar cacat + perbaikan akar."], "antislop": ["Antislop Indonesia", "Tulisan natural, tidak kedengaran AI", "PAKET SKILL ANTISLOP STARKCorps — tempel di chat agen tujuan.\nAturan: Bahasa Indonesia standar kasual, panggil bos, tanpa lo/gue di kerjaan, tanpa ngapak. Hindari pola tulisan AI: pembuka klise, daftar berlebihan, kata 'tentu saja', penutup generik. Tulis langsung, konkret, angka terbukti. Jangan bilang terbaik di dunia/lolos QC/maksimal sebagai bukti kualitas."], "konten": ["Konten KlipLiar/LinToon", "Hook 2 detik, struktur baru, QC dulu", "PAKET SKILL KONTEN STARKCorps — tempel di chat agen tujuan.\nKlipLiar English/global: riset pola viral dulu, hook 2 detik, subtitle terbakar, frame 0 thumbnail, struktur berbeda tiap video jangan template berulang, cek metadata aspect ratio + klasifikasi Short sebelum lapor upload. LinToon Bahasa Indonesia, suara manusia, gerakan lancar, adegan padat, satu take cross-dissolve. Posting publik hanya izin bos."]};
-var AGEN={stark:["S.T.A.R.K","Komando","Bagi tugas, QC, lapor bos"],jarvis:["JARVIS","Divisi Konten","Video, undangan, promosi"],ultron:["ULTRON","Divisi Riset","Riset pasar, garapan, data, tren"],"bos-dashboard":["BOS","Dashboard","Perintah langsung bos"]};
+var AGEN={stark:["S.T.A.R.K","Komando","Bagi tugas, QC, lapor bos"],jarvis:["JARVIS","Divisi Konten","Video, undangan, promosi"],ultron:["ULTRON","Divisi Riset","Riset pasar, garapan, data, tren"],"bos-dashboard":["BOS","Dashboard","Perintah langsung bos"],"bos":["BOS","",""]};
 var DATA=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function umur(w){if(!w)return null;var t=new Date(w);return isNaN(t)?null:(Date.now()-t.getTime())/60000}
@@ -114,7 +124,7 @@ function render(d){DATA=d;
    +'<span class="status '+cls+'">'+teks+'</span> <span class="kecil">'+(m==null?"belum ada heartbeat":"heartbeat "+labelUmur(m)+" ("+jam(a.waktu)+")")+'</span>'
    +(last?'<p class="kecil">Tugas terakhir: '+esc(last.tugas.slice(0,140))+' ('+esc(last.status)+')</p>':'<p class="kecil">Belum ada tugas.</p>')+'</article>'}).join("");
  // 2 talk + 3 antrean
- document.getElementById("talk").innerHTML=cmds.length?cmds.slice(0,8).map(function(c){return barisPerintah(c,true)}).join(""):"<li>Belum ada perintah.</li>";
+ renderChat(d);
  document.getElementById("antrean").innerHTML=cmds.length?cmds.map(function(c){return barisPerintah(c,true)}).join(""):"<li>Antrean kosong.</li>";
  // 4 divisi
  document.getElementById("divisi").innerHTML=["stark","jarvis","ultron"].map(function(k){
@@ -174,6 +184,26 @@ function render(d){DATA=d;
  document.querySelectorAll("[data-reject]").forEach(function(b){b.addEventListener("click",function(){
   b.disabled=true;b.textContent="Terkirim, tunggu sinkron";kirimLangsung({type:"reject",target:b.getAttribute("data-reject")},document.getElementById("kirim-msg"),"Penolakan terkirim, masuk sinkron ±1 menit.")})});
 }
+function renderChat(d){
+ var lawan=document.getElementById("chat-ke").value;
+ var msgs=(d.pesan||[]).filter(function(m){
+  return (m.dari===lawan&&(m.ke==="bos"||m.ke==="stark"))||m.ke===lawan;});
+ var box=document.getElementById("chat");
+ box.innerHTML=msgs.length?msgs.map(function(m){
+  var kanan=m.dari==="bos";
+  return '<div class="bubble '+(kanan?"kanan":"kiri")+'"><span class="meta">'
+   +esc(nama(m.dari))+' → '+esc(nama(m.ke))+' · '+jam(m.waktu)+'</span>'+esc(m.teks)+'</div>'}).join("")
+  :'<p class="kecil">Belum ada pesan dengan '+esc(nama(lawan))+'. Kirim pesan pertama bos.</p>';
+ box.scrollTop=box.scrollHeight;
+}
+document.getElementById("chat-ke").addEventListener("change",function(){if(DATA)renderChat(DATA)});
+document.getElementById("chat-kirim").addEventListener("click",function(){
+ var ke=document.getElementById("chat-ke").value,teks=document.getElementById("chat-teks").value.trim();
+ var msg=document.getElementById("chat-msg");
+ if(!teks){msg.textContent="Tulis pesannya dulu bos.";return}
+ var btn=this;btn.disabled=true;
+ kirimLangsung({type:"pesan",ke:ke,teks:teks},msg,"Pesan terkirim. Balasan tampil otomatis ±1 menit.")
+  .then(function(ok){btn.disabled=false;if(ok)document.getElementById("chat-teks").value=""});});
 // 5 skill
 document.getElementById("skill").innerHTML=Object.keys(SKILL).map(function(k){
  return '<article class="card"><h3>'+esc(SKILL[k][0])+'</h3><p class="kecil">'+esc(SKILL[k][1])+'</p>'
