@@ -1,347 +1,61 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STARKCorps — JARVIS & ULTRON</title>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="description" content="STARKCorps contoh kecil: S.T.A.R.K memberi perintah langsung ke JARVIS dan ULTRON, agen STARKCorps bos.">
-<style>
-:root{
-  --bg:#0b1020; --panel:#131a30; --panel2:#18213c; --line:#263257;
-  --text:#eef2ff; --muted:#a9b4d6; --gold:#e8c15a; --green:#3ddc97;
-  --red:#ff7a7a; --blue:#6ea8ff; --radius:16px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:32px}
-.wrap{max-width:480px;margin:0 auto;padding:0 16px}
-header{padding:22px 0 8px}
-.badge{display:inline-block;background:var(--gold);color:#1a1405;font-weight:700;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px}
-h1{font-size:34px;letter-spacing:.01em;margin:10px 0 2px}
-h1 span{color:var(--gold)}
-.sub{color:var(--muted);font-size:15px}
-nav.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-top:14px}
-nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-size:14px;min-height:44px;display:flex;align-items:center}
-nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-section{margin-top:26px;scroll-margin-top:16px}
-h2{font-size:21px;margin-bottom:4px}
-.hint{color:var(--muted);font-size:14px;margin-bottom:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-.akun{display:flex;gap:12px;align-items:flex-start}.akun>div:last-child{flex:1;min-width:0}.btn-link,.btn-ghost{position:relative;z-index:2;pointer-events:auto;-webkit-tap-highlight-color:rgba(232,193,90,.45);touch-action:manipulation}.btn-link{width:100%;font-size:17px;box-shadow:0 4px 18px rgba(232,193,90,.25)}.btn-link:active,.btn-ghost:active{transform:scale(.99);filter:brightness(1.12)}.versi{background:#123524;border:1px solid var(--green);color:#d8ffef;border-radius:12px;padding:12px;margin-top:14px;font-weight:700}.tesbox{width:100%;margin-top:8px;background:#0b1020;border:1px dashed var(--gold);border-radius:12px;padding:12px;color:var(--text);font-size:14px}
-.avatar{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#0b1020}
-.av1{background:var(--gold)} .av2{background:var(--blue)} .av3{background:var(--green)}
-.akun h3{font-size:17px}
-.peran{color:var(--muted);font-size:14px}
-.status{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--green)}
-.dot.off{background:var(--red)} .dot.wait{background:var(--gold)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--muted)}
-label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
-label:first-of-type{margin-top:0}
-select,textarea,input[type=text]{width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;min-height:48px}
-textarea{min-height:96px;resize:vertical}
-::placeholder{color:#c3cdea;opacity:1}
-.btn{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font:inherit;font-weight:800;font-size:16px;cursor:pointer;margin-top:16px;padding:12px}
-.btn:active{transform:translateY(1px)}
-.toast{display:none;margin-top:12px;background:#123524;border:1px solid var(--green);color:#d8ffef;border-radius:12px;padding:12px;font-size:14px}
-.toast.show{display:block}
-ul.list{list-style:none}
-ul.list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-ul.list li>div{min-width:0;overflow-wrap:anywhere}
-ul.list li:last-child{border-bottom:0;padding-bottom:0}
-ul.list li:first-child{padding-top:0}
-.kecil{color:var(--muted);font-size:13px}
-.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
-.pill.ok{color:var(--green)} .pill.warn{color:var(--gold)} .pill.lock{color:var(--red)}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
-.toggle-row:last-child{border-bottom:0;padding-bottom:0}
-.toggle-row:first-child{padding-top:0}
-.switch{flex:none;width:56px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);position:relative;cursor:pointer;padding:0}
-.switch::after{content:"";position:absolute;top:50%;left:6px;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--muted);transition:left .18s,background .18s}
-.switch[aria-checked=true]{background:#123524;border-color:var(--green)}
-.switch[aria-checked=true]::after{left:22px;background:var(--green)}
-.switch:disabled{opacity:.55;cursor:not-allowed}
-.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:8px}
-.bar{flex:1;background:linear-gradient(180deg,var(--gold),#8a6d1f);border-radius:8px 8px 0 0;min-height:8px}
-.bar-labels{display:flex;gap:8px;margin-top:6px}
-.bar-labels span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
-footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STARKCorps — JARVIS & ULTRON</title><meta http-equiv="Cache-Control" content="no-cache"><style>
+:root{--bg:#0b1020;--panel:#131a30;--panel2:#18213c;--line:#263257;--text:#eef2ff;--muted:#a9b4d6;--gold:#e8c15a;--green:#3ddc97;--red:#ff7a7a;--blue:#6ea8ff}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;padding-bottom:36px}.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+header{padding:24px 0 6px}.badge{display:inline-block;background:var(--gold);color:#1a1405;font-weight:800;font-size:12px;letter-spacing:.07em;padding:5px 11px;border-radius:999px}
+h1{font-size:36px;margin:10px 0 4px}h1 span{color:var(--gold)}.sub,.hint,.kecil{color:var(--muted)}section{margin-top:28px}h2{font-size:22px;margin-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.akun h3{font-size:18px}
+.status{display:inline-block;margin-top:8px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}.wait{color:var(--gold)}.ok{color:var(--green)}.lock{color:var(--red)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font:inherit;font-weight:800;cursor:pointer;padding:13px;text-align:center;text-decoration:none;margin-top:10px}
+.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line)}ol{padding-left:22px;color:var(--muted);margin-top:10px}li{margin:6px 0}
+textarea{width:100%;min-height:150px;margin-top:10px;background:#0b1020;color:var(--text);border:1px dashed var(--gold);border-radius:12px;padding:12px;font-size:13px}
+ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}ul li:last-child{border:0}
+.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.jujur{background:#123524;border:1px solid var(--green);border-radius:14px;padding:14px;margin-top:16px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px}@media(max-width:360px){h1{font-size:31px}.wrap{padding:0 12px}}
+</style></head><body><div class="wrap">
+<header><span class="badge">STARKCORPS ASLI — ANTREAN DRIVE</span><h1>STARK<span>Corps</span></h1>
+<p class="sub">3 akun Muse satu tempat. S.T.A.R.K komando, JARVIS konten, ULTRON riset. Sambungan nyata lewat antrean bersama di Google Drive bos.</p>
+<div class="jujur"><b>Cara nyambungnya beneran:</b> S.T.A.R.K menulis perintah ke file <b>antrean-starkcorps.json</b> di folder Drive STARKCorps. JARVIS/ULTRON cek file itu tiap 5 menit, kerjakan tugas divisinya, tulis hasil + heartbeat. Heartbeat pertama = bukti terhubung. Belum ada heartbeat = belum terhubung, tidak diklaim tersambung.</div></header>
 
-.connect{margin-top:14px;display:grid;gap:10px}
-.btn-link{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;text-decoration:none;padding:12px;text-align:center}
-.btn-ghost{min-height:52px;border-radius:14px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font:inherit;font-weight:700;cursor:pointer;padding:12px;width:100%}
-.steps{color:var(--muted);font-size:14px;margin-top:10px;padding-left:20px}
-.steps li{margin:4px 0}
-@media (max-width:360px){h1{font-size:30px}.wrap{padding:0 12px}nav.tabs a{padding:10px 11px;font-size:13px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.switch::after{transition:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <span class="badge">VERSI BARU V4 — JARVIS & ULTRON</span>
-  <p class="versi">Kalau tulisan hijau ini terlihat, bos sudah membuka versi baru. Klik tombol kuning Sambungkan di bawah.</p>
-  <h1>STARK<span>Corps</span></h1>
-  <p class="sub">S.T.A.R.K ngobrol dan memberi perintah langsung ke JARVIS dan ULTRON. Total 3 Muse, satu tempat komando.</p>
-</header>
+<section><h2>Akun &amp; Monitor Heartbeat</h2>
+<article class="card akun"><h3>S.T.A.R.K — Komando</h3><p class="kecil">Bagi tugas, QC, lapor bos. Antrean Drive sudah dibuat + dites tulis-baca 13 Des 21:10 WIB.</p><span class="status ok">● Aktif — antrean jalan</span></article>
+<article class="card akun"><h3>JARVIS — Divisi Konten</h3><p class="kecil">Video, undangan, promosi.</p><span class="status wait">● Belum terhubung — menunggu heartbeat pertama</span>
+<ol><li>Buka muse.ai, login akun JARVIS sendiri (profil/Incognito baru biar sesi S.T.A.R.K aman).</li><li>Connect Google Drive akun bos yang sama.</li><li>Salin paket setup di bawah, tempel sekali di chat JARVIS, kirim. Dia balas SIAP KONTEN + heartbeat masuk antrean.</li></ol>
+<button class="btn" data-copy="jarvis">Salin Paket Setup JARVIS</button><p class="kecil" data-msg="jarvis"></p><textarea readonly data-text="jarvis" aria-label="Paket setup JARVIS"></textarea></article>
+<article class="card akun"><h3>ULTRON — Divisi Riset</h3><p class="kecil">Riset pasar, garapan, data.</p><span class="status wait">● Belum terhubung — menunggu heartbeat pertama</span>
+<ol><li>Buka muse.ai, login akun ULTRON sendiri.</li><li>Connect Google Drive akun bos yang sama.</li><li>Salin paket setup di bawah, tempel sekali di chat ULTRON, kirim. Dia balas SIAP RISET + heartbeat masuk antrean.</li></ol>
+<button class="btn" data-copy="ultron">Salin Paket Setup ULTRON</button><p class="kecil" data-msg="ultron"></p><textarea readonly data-text="ultron" aria-label="Paket setup ULTRON"></textarea></article>
+<a class="btn btn2" href="https://muse.ai">Buka muse.ai</a></section>
 
-<nav class="tabs" aria-label="Bagian STARKCorps">
-  <a href="#akun">Akun</a><a href="#perintah">Perintah</a><a href="#divisi">Divisi</a>
-  <a href="#skill">Skill</a><a href="#stok">Stok Konten</a><a href="#butuh-bos">Butuh Bos</a><a href="#notifikasi">Notifikasi</a>
-  <a href="#approve">Auto Approve</a><a href="#monitor">Monitor</a>
-</nav>
+<section><h2>Muse Talk Antar Divisi</h2><p class="hint">Pesan antar agen lewat antrean Drive yang sama: perintah berisi dari, ke, tugas, status, hasil, waktu. Perintah tes sudah menunggu di antrean.</p>
+<div class="card"><ul><li><div>tes-20261213-001<div class="kecil">S.T.A.R.K → JARVIS · tes sambungan</div></div><span class="pill wait">Menunggu</span></li>
+<li><div>tes-20261213-002<div class="kecil">S.T.A.R.K → ULTRON · tes sambungan</div></div><span class="pill wait">Menunggu</span></li></ul></div></section>
 
-<section id="akun">
-  <h2>3 Akun Muse</h2>
-  <p class="hint">Tombol kuning Sambungkan membuka muse.ai resmi langsung di halaman ini. Bos login sendiri di sana. STARKCorps tidak meminta dan tidak menyimpan password, token, atau cookie.</p>
+<section><h2>Divisi</h2><div class="card"><ul>
+<li><div>Komando<div class="kecil">S.T.A.R.K</div></div><span class="pill ok">Aktif</span></li>
+<li><div>Konten<div class="kecil">JARVIS</div></div><span class="pill wait">Setup sekali</span></li>
+<li><div>Riset<div class="kecil">ULTRON</div></div><span class="pill wait">Setup sekali</span></li></ul></div></section>
 
-  <article class="card akun">
-    <div class="avatar av1" aria-hidden="true">S</div>
-    <div>
-      <h3>S.T.A.R.K — Komando</h3>
-      <p class="peran">Akun utama bos. Membagi tugas, memberi perintah, melaporkan hasil.</p>
-      <span class="status"><span class="dot"></span>Aktif di sini</span>
-      <div class="meta"><span class="chip">Divisi: Komando</span><span class="chip">Sesi contoh: 12</span></div>
-    </div>
-  </article>
+<section><h2>Skill Bersama</h2><div class="card"><ul>
+<li><div>Riset Maksimal<div class="kecil">Bukti dulu baru garap</div></div><span class="pill ok">Di paket setup</span></li>
+<li><div>QC Nol Cacat<div class="kecil">Cek detail sebelum kirim</div></div><span class="pill ok">Di paket setup</span></li>
+<li><div>Segment Zero KlipLiar<div class="kecil">Konten JARVIS</div></div><span class="pill ok">Siap</span></li></ul></div></section>
 
-  <article class="card akun">
-    <div class="avatar av2" aria-hidden="true">J</div>
-    <div>
-      <h3>JARVIS — Divisi Konten</h3>
-      <p class="peran">Agen konten STARKCorps. Video, undangan, promosi.</p>
-      <span class="status" data-status="a1"><span class="dot wait"></span>Belum terhubung</span>
-      <div class="meta"><span class="chip">Divisi: Konten</span></div>
-      <div class="connect">
-        <a class="btn-link" href="https://muse.ai">▶ KLIK: Sambungkan — Login di muse.ai</a>
-        <button class="btn-ghost" type="button" data-copy="a1">Sudah Login — Salin Perintah Tes</button>
-        <button class="btn-ghost" type="button" data-confirm="a1">Saya Sudah Login Akun Ini</button>
-        <p class="kecil" data-msg="a1" role="status"></p><textarea class="tesbox" data-tes="a1" rows="6" readonly aria-label="Perintah tes JARVIS"></textarea>
-      </div>
-      <ol class="steps">
-        <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
-        <li>Balik ke sini, klik Salin Perintah Tes.</li>
-        <li>Tempel perintah itu di chat akun tersebut, kirim.</li>
-        <li>Akun membalas siap divisi Konten = sambungan terbukti.</li>
-      </ol>
-    </div>
-  </article>
+<section><h2>Stok Konten &amp; Notifikasi</h2><div class="card"><ul>
+<li><div>Antrean Drive STARKCorps<div class="kecil">antrean-starkcorps.json + SETUP-JARVIS/ULTRON</div></div><span class="pill ok">Live</span></li>
+<li><div>JARVIS &amp; ULTRON<div class="kecil">Notifikasi penting: heartbeat pertama masuk</div></div><span class="pill wait">Menunggu bos setup</span></li></ul></div></section>
 
-  <article class="card akun">
-    <div class="avatar av3" aria-hidden="true">U</div>
-    <div>
-      <h3>ULTRON — Divisi Riset</h3>
-      <p class="peran">Agen riset STARKCorps. Riset pasar, garapan, data.</p>
-      <span class="status" data-status="a2"><span class="dot wait"></span>Belum terhubung</span>
-      <div class="meta"><span class="chip">Divisi: Riset</span></div>
-      <div class="connect">
-        <a class="btn-link" href="https://muse.ai">▶ KLIK: Sambungkan — Login di muse.ai</a>
-        <button class="btn-ghost" type="button" data-copy="a2">Sudah Login — Salin Perintah Tes</button>
-        <button class="btn-ghost" type="button" data-confirm="a2">Saya Sudah Login Akun Ini</button>
-        <p class="kecil" data-msg="a2" role="status"></p><textarea class="tesbox" data-tes="a2" rows="6" readonly aria-label="Perintah tes ULTRON"></textarea>
-      </div>
-      <ol class="steps">
-        <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
-        <li>Balik ke sini, klik Salin Perintah Tes.</li>
-        <li>Tempel perintah itu di chat akun tersebut, kirim.</li>
-        <li>Akun membalas siap divisi Riset = sambungan terbukti.</li>
-      </ol>
-    </div>
-  </article>
-</section>
+<section><h2>Auto Approve Per Kategori</h2><div class="card"><ul>
+<li><div>Baca antrean, riset, tulis hasil<div class="kecil">Otomatis tiap 5 menit</div></div><span class="pill ok">Otomatis</span></li>
+<li><div>Posting publik<div class="kecil">Izin bos dulu</div></div><span class="pill lock">Terkunci</span></li>
+<li><div>Pembayaran, password, OTP<div class="kecil">Selalu manual bos, tidak pernah disimpan</div></div><span class="pill lock">Terkunci</span></li></ul></div></section>
 
-<section id="perintah">
-  <h2>Kirim Perintah</h2>
-  <p class="hint">Contoh alur: pilih akun, tulis tugas, perintah masuk antrean dan notifikasi. Belum terkirim ke akun asli.</p>
-  <form class="card" id="form-perintah">
-    <label for="tujuan">Kirim ke</label>
-    <select id="tujuan" name="tujuan">
-      <option>JARVIS — Konten</option>
-      <option>ULTRON — Riset</option>
-      <option>Keduanya sekaligus</option>
-    </select>
-    <label for="prioritas">Prioritas</label>
-    <select id="prioritas" name="prioritas">
-      <option>Biasa</option><option>Penting</option><option>Mendesak</option>
-    </select>
-    <label for="tugas">Isi perintah</label>
-    <textarea id="tugas" name="tugas" required placeholder="Contoh: riset tema undangan Jawa yang laku, laporkan buktinya"></textarea>
-    <button class="btn" type="submit">Kirim Perintah</button>
-    <p class="toast" id="toast" role="status"></p>
-  </form>
-  <div class="card">
-    <h3 style="margin-bottom:10px">Antrean Perintah</h3>
-    <ul class="list" id="antrean">
-      <li><div>Contoh: cek stok konten minggu ini<div class="kecil">Ke JARVIS · Biasa</div></div><span class="pill warn">Menunggu</span></li>
-    </ul>
-  </div>
-</section>
-
-<section id="divisi">
-  <h2>Divisi</h2>
-  <p class="hint">Tiap akun punya wilayah kerja jelas, tidak saling tabrak.</p>
-  <div class="card"><ul class="list">
-    <li><div>Komando<div class="kecil">S.T.A.R.K · bagi tugas, QC, lapor bos</div></div><span class="pill ok">Aktif</span></li>
-    <li><div>Konten<div class="kecil">JARVIS · video, undangan, promosi</div></div><span class="pill warn">Siap sambung</span></li>
-    <li><div>Riset<div class="kecil">ULTRON · riset pasar, garapan, data</div></div><span class="pill warn">Siap sambung</span></li>
-  </ul></div>
-</section>
-
-<section id="skill">
-  <h2>Skill Bersama</h2>
-  <p class="hint">Skill yang bisa ditransfer antar akun supaya cara kerjanya sama.</p>
-  <div class="card"><ul class="list">
-    <li><div>Riset Maksimal<div class="kecil">Riset semua lini, bukti dulu baru garap</div></div><span class="pill ok">Siap transfer</span></li>
-    <li><div>QC Nol Cacat<div class="kecil">Cek detail, screenshot HP, perbaiki akar</div></div><span class="pill ok">Siap transfer</span></li>
-    <li><div>Undangan Digital<div class="kecil">Katalog tema, paket, struktur undangan</div></div><span class="pill ok">Siap transfer</span></li>
-    <li><div>Antislop Indonesia<div class="kecil">Tulisan natural, tidak kedengaran AI</div></div><span class="pill ok">Siap transfer</span></li>
-  </ul></div>
-</section>
-
-<section id="stok">
-  <h2>Stok Konten</h2>
-  <p class="hint">Hasil kerja semua akun terkumpul di satu tempat.</p>
-  <div class="card"><ul class="list">
-    <li><div>Undangan Nadia &amp; Rizky<div class="kecil">3 tema · menunggu sempurna tanpa cacat</div></div><span class="pill warn">Perbaikan</span></li>
-    <li><div>Paket Rp15.000 vs Rp149.000<div class="kecil">Contoh full live</div></div><span class="pill ok">Siap nilai</span></li>
-    <li><div>Contoh aset Adobe Stock<div class="kecil">Riset yang laku, contoh menyusul</div></div><span class="pill warn">Riset</span></li>
-  </ul></div>
-</section>
-
-<section id="butuh-bos">
-  <h2>Butuh Bos</h2>
-  <p class="hint">Aksi berisiko berhenti di sini. Persetujuan hanya untuk aksi persisnya, sekali pakai, ada masa berlakunya.</p>
-  <div class="card"><ul class="list">
-    <li><div>Sambungkan JARVIS dan ULTRON<div class="kecil">Login hanya bos yang lakukan, tidak otomatis</div></div><span class="pill warn">Menunggu bos</span></li>
-    <li><div>Posting publik apa pun<div class="kecil">Lihat isi persisnya dulu, baru setujui atau tolak</div></div><span class="pill lock">Izin dulu</span></li>
-    <li><div>Berhenti darurat per divisi<div class="kecil">Contoh tombol, belum menghentikan akun asli</div></div><button type="button" id="kill" class="pill lock" style="cursor:pointer;min-height:44px;padding:10px 14px;font:inherit">Berhenti</button></li>
-  </ul></div>
-</section>
-
-<section id="notifikasi">
-  <h2>Notifikasi</h2>
-  <p class="hint">Kabar penting saja, tidak spam.</p>
-  <div class="card"><ul class="list" id="notif-list">
-    <li><div>STARKCorps contoh kecil dibuat<div class="kecil">Menunggu penilaian bos</div></div><span class="pill ok">Baru</span></li>
-    <li><div>JARVIS dan ULTRON belum terhubung<div class="kecil">Sambung hanya dengan izin bos</div></div><span class="pill warn">Perhatian</span></li>
-  </ul></div>
-</section>
-
-<section id="approve">
-  <h2>Auto Approve Aman</h2>
-  <p class="hint">Yang ringan boleh otomatis. Pembayaran, password, dan OTP selalu manual bos, terkunci.</p>
-  <div class="card">
-    <div class="toggle-row"><div>Baca data dan riset<div class="kecil">Cari info, baca halaman publik</div></div>
-      <button class="switch" role="switch" aria-checked="true" aria-label="Auto approve baca data dan riset"></button></div>
-    <div class="toggle-row"><div>Kirim perintah antar akun<div class="kecil">S.T.A.R.K ke JARVIS dan ULTRON</div></div>
-      <button class="switch" role="switch" aria-checked="true" aria-label="Auto approve kirim perintah antar akun"></button></div>
-    <div class="toggle-row"><div>Posting publik<div class="kecil">Terkunci. Posting atas nama bos selalu izin dulu</div></div>
-      <button class="switch" role="switch" aria-checked="false" aria-label="Posting publik terkunci izin bos dulu" disabled></button></div>
-    <div class="toggle-row"><div>Pembayaran, password, OTP<div class="kecil">Selalu manual bos. Tidak bisa diotomatiskan.</div></div>
-      <button class="switch" role="switch" aria-checked="false" aria-label="Pembayaran password OTP terkunci manual" disabled></button></div>
-  </div>
-</section>
-
-<section id="monitor">
-  <h2>Monitor Sesi</h2>
-  <p class="hint">Contoh aktivitas 7 hari. Angka contoh, bukan data akun asli.</p>
-  <div class="card">
-    <div class="bars" aria-hidden="true">
-      <div class="bar" style="height:38%"></div><div class="bar" style="height:55%"></div>
-      <div class="bar" style="height:44%"></div><div class="bar" style="height:70%"></div>
-      <div class="bar" style="height:62%"></div><div class="bar" style="height:86%"></div>
-      <div class="bar" style="height:76%"></div>
-    </div>
-    <div class="bar-labels" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
-    <p class="kecil" style="margin-top:10px">Ringkasan contoh per hari: Senin 38, Selasa 55, Rabu 44, Kamis 70, Jumat 62, Sabtu 86, Minggu 76 (skala grafik).</p>
-    <ul class="list" style="margin-top:14px">
-      <li><div>Total sesi contoh<div class="kecil">7 hari terakhir</div></div><span class="pill">42 sesi</span></li>
-      <li><div>Perintah selesai contoh<div class="kecil">Dari antrean STARKCorps</div></div><span class="pill ok">18 selesai</span></li>
-    </ul>
-  </div>
-</section>
-
-<footer>STARKCorps · Tombol sambung membuka muse.ai resmi · Login hanya bos · Tanpa simpan password/token/cookie</footer>
-</div>
-
+<footer>STARKCorps · Pola banyak-akun ditiru, dibangun sendiri yang aman · Tanpa APK orang, tanpa simpan password/token/cookie</footer></div>
 <script>
-document.querySelectorAll('.switch:not(:disabled)').forEach(function(sw){
-  sw.addEventListener('click',function(){
-    sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')!=='true' ? 'true' : 'false');
-  });
-});
-document.getElementById('form-perintah').addEventListener('submit',function(e){
-  e.preventDefault();
-  var tujuan=document.getElementById('tujuan').value;
-  var prioritas=document.getElementById('prioritas').value;
-  var tugas=document.getElementById('tugas').value.trim();
-  var toast0=document.getElementById('toast');
-  if(!tugas){toast0.textContent='Isi perintah dulu, bos.';toast0.classList.add('show');return;}
-  var li=document.createElement('li');
-  var kiri=document.createElement('div');
-  kiri.textContent=tugas;
-  var kecil=document.createElement('div');
-  kecil.className='kecil';
-  kecil.textContent='Ke '+tujuan+' · '+prioritas;
-  kiri.appendChild(kecil);
-  var pill=document.createElement('span');
-  pill.className='pill warn'; pill.textContent='Menunggu';
-  li.appendChild(kiri); li.appendChild(pill);
-  document.getElementById('antrean').prepend(li);
-  var toast=document.getElementById('toast');
-  toast.textContent='Perintah masuk antrean contoh ke '+tujuan+'. Belum terkirim ke akun asli.';
-  toast.classList.add('show');
-  var nli=document.createElement('li');
-  var nk=document.createElement('div'); nk.textContent='Perintah baru masuk antrean';
-  var nkecil=document.createElement('div'); nkecil.className='kecil'; nkecil.textContent='Ke '+tujuan+' · '+prioritas;
-  nk.appendChild(nkecil);
-  var npill=document.createElement('span'); npill.className='pill ok'; npill.textContent='Baru';
-  nli.appendChild(nk); nli.appendChild(npill);
-  document.getElementById('notif-list').prepend(nli);
-  document.getElementById('tugas').value='';
-});
-
-var TES={a1:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu JARVIS, agen STARKCorps divisi Konten. Balas persis: SIAP KONTEN. Jangan posting apa pun, jangan bayar apa pun.',
-a2:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu ULTRON, agen STARKCorps divisi Riset. Balas persis: SIAP RISET. Jangan posting apa pun, jangan bayar apa pun.'};
-document.querySelectorAll('[data-tes]').forEach(function(t){t.value=TES[t.getAttribute('data-tes')];t.addEventListener('click',function(){t.select();});});
-document.querySelectorAll('.btn-link').forEach(function(a){a.addEventListener('click',function(){a.textContent='Membuka muse.ai…';});});
-document.querySelectorAll('[data-copy]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var id=b.getAttribute('data-copy');
-    var msg=document.querySelector('[data-msg="'+id+'"]');
-    function ok(){msg.textContent='Perintah tes tersalin. Tempel di chat akun itu di muse.ai, lalu kirim.';}
-    function gagal(){msg.textContent='Salin otomatis gagal. Perintah tes: '+TES[id];}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TES[id]).then(ok,gagal);}
-    else{
-      var ta=document.createElement('textarea');ta.value=TES[id];document.body.appendChild(ta);ta.select();
-      try{document.execCommand('copy');ok();}catch(e){gagal();}
-      ta.remove();
-    }
-  });
-});
-function tandai(id){
-  var st=document.querySelector('[data-status="'+id+'"]');
-  if(st){st.innerHTML='<span class="dot"></span>Login terkonfirmasi bos';}
-}
-['a1','a2'].forEach(function(id){
-  try{if(localStorage.getItem('starkcorps-'+id)==='login')tandai(id);}catch(e){}
-});
-document.querySelectorAll('[data-confirm]').forEach(function(b){
-  b.addEventListener('click',function(){
-    var id=b.getAttribute('data-confirm');
-    try{localStorage.setItem('starkcorps-'+id,'login');}catch(e){}
-    tandai(id);
-    document.querySelector('[data-msg="'+id+'"]').textContent='Dicatat di HP ini saja. Tidak ada password, token, atau cookie yang disimpan.';
-  });
-});
-document.getElementById('kill').addEventListener('click',function(){
-  this.textContent='Berhenti ✓'; this.disabled=true;
-});
-</script>
-</body>
-</html>
+var PAKET={"jarvis": "# PAKET SETUP JARVIS — tempel sekali di chat akun JARVIS\n\nHalo, mulai sekarang nama kamu JARVIS, Divisi Konten STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen konten: video KlipLiar/LinToon, undangan digital, promosi.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akun bos yang sama: blowxoutsiders@gmail.com. Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"jarvis\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.jarvis (status aktif + waktu sekarang WIB) tiap cek.\n4. Perintah tes pertama id tes-20261213-001: tulis heartbeat aktif + hasil \"SIAP KONTEN\". Itu bukti kamu terhubung.\n5. Muse Talk antar divisi lewat file yang sama: pesan untuk ULTRON/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"jarvis\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset dulu sebelum garap, bukti angka sebelum klaim laku/FYP/menang.\n- Konten KlipLiar English/global, hook 2 detik, jangan ulang template yang sama terus.\n- QC independen nol cacat sebelum kirim/submit. Produk cacat jangan dikirim ke bos.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik/upload, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk/konten publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP KONTEN\n", "ultron": "# PAKET SETUP ULTRON — tempel sekali di chat akun ULTRON\n\nHalo, mulai sekarang nama kamu ULTRON, Divisi Riset STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen riset: riset pasar, garapan, lomba, data, tren.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akun bos yang sama: blowxoutsiders@gmail.com. Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"ultron\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.ultron (status aktif + waktu sekarang WIB) tiap cek.\n4. Perintah tes pertama id tes-20261213-002: tulis heartbeat aktif + hasil \"SIAP RISET\". Itu bukti kamu terhubung.\n5. Muse Talk antar divisi lewat file yang sama: pesan untuk JARVIS/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"ultron\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset semua lini dulu, bukti dulu baru garap. Klaim menang/laku/FYP wajib bukti angka terbaca, belum terbaca bilang belum kebaca.\n- Prioritas garapan: peluang menang nyata, gratis/aman, tanpa risiko akun/wallet, tanpa bayar/deposit.\n- QC independen nol cacat sebelum kirim/submit.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP RISET\n"};
+document.querySelectorAll('[data-text]').forEach(function(t){t.value=PAKET[t.getAttribute('data-text')];t.addEventListener('click',function(){t.select();});});
+document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-copy');var m=document.querySelector('[data-msg="'+id+'"]');
+function ok(){m.textContent='Paket setup tersalin. Tempel di chat akun itu, kirim.';}
+function gagal(){m.textContent='Salin otomatis gagal, tekan lama kotak teks di bawah lalu salin manual.';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PAKET[id]).then(ok,gagal);}else{var t=document.querySelector('[data-text="'+id+'"]');t.select();try{document.execCommand('copy');ok();}catch(e){gagal();}}});});
+</script></body></html>
