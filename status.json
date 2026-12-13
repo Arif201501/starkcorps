@@ -1,5 +1,5 @@
 {
-  "sinkron": "2026-12-13T21:47:25+07:00",
+  "sinkron": "2026-12-13T21:47:50+07:00",
   "heartbeat": {
     "jarvis": {
       "status": "aktif",
@@ -8,8 +8,8 @@
     },
     "stark": {
       "status": "aktif",
-      "waktu": "2026-12-13T21:10:00+07:00",
-      "catatan": "Komando. Antrean dibuat dan dites tulis-baca."
+      "waktu": "2026-12-13T21:47:50+07:00",
+      "catatan": "Komando aktif, sinkron dashboard jalan."
     },
     "ultron": {
       "status": "belum-terhubung",
