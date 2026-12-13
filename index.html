@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STARKCorps — Contoh Kecil</title>
+<title>STARKCorps — Tombol Sambung V2</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="description" content="STARKCorps contoh kecil: S.T.A.R.K memberi perintah langsung ke 2 akun Muse Amerika bos.">
 <style>
 :root{
@@ -20,15 +23,15 @@ header{padding:22px 0 8px}
 h1{font-size:34px;letter-spacing:.01em;margin:10px 0 2px}
 h1 span{color:var(--gold)}
 .sub{color:var(--muted);font-size:15px}
-nav.tabs{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.96);display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-top:14px;scrollbar-width:none}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;margin-top:14px}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{flex:none;color:var(--text);text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-size:14px;min-height:44px;display:flex;align-items:center}
 nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-section{margin-top:26px;scroll-margin-top:76px}
+section{margin-top:26px;scroll-margin-top:16px}
 h2{font-size:21px;margin-bottom:4px}
 .hint{color:var(--muted);font-size:14px;margin-bottom:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-.akun{display:flex;gap:12px;align-items:flex-start}
+.akun{display:flex;gap:12px;align-items:flex-start}.akun>div:last-child{flex:1;min-width:0}.btn-link,.btn-ghost{position:relative;z-index:2;pointer-events:auto;-webkit-tap-highlight-color:rgba(232,193,90,.45);touch-action:manipulation}.btn-link{width:100%;font-size:17px;box-shadow:0 4px 18px rgba(232,193,90,.25)}.btn-link:active,.btn-ghost:active{transform:scale(.99);filter:brightness(1.12)}.versi{background:#123524;border:1px solid var(--green);color:#d8ffef;border-radius:12px;padding:12px;margin-top:14px;font-weight:700}.tesbox{width:100%;margin-top:8px;background:#0b1020;border:1px dashed var(--gold);border-radius:12px;padding:12px;color:var(--text);font-size:14px}
 .avatar{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#0b1020}
 .av1{background:var(--gold)} .av2{background:var(--blue)} .av3{background:var(--green)}
 .akun h3{font-size:17px}
@@ -81,7 +84,8 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
 <body>
 <div class="wrap">
 <header>
-  <span class="badge">TOMBOL SAMBUNG NYATA</span>
+  <span class="badge">VERSI BARU V2 — TOMBOL SAMBUNG</span>
+  <p class="versi">Kalau tulisan hijau ini terlihat, bos sudah membuka versi baru. Klik tombol kuning Sambungkan di bawah.</p>
   <h1>STARK<span>Corps</span></h1>
   <p class="sub">S.T.A.R.K ngobrol dan memberi perintah langsung ke 2 akun Muse Amerika bos. Total 3 Muse, satu tempat komando.</p>
 </header>
@@ -94,7 +98,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
 
 <section id="akun">
   <h2>3 Akun Muse</h2>
-  <p class="hint">Tombol Sambungkan membuka muse.ai resmi di tab baru. Bos login sendiri di sana. STARKCorps tidak meminta dan tidak menyimpan password, token, atau cookie.</p>
+  <p class="hint">Tombol kuning Sambungkan membuka muse.ai resmi langsung di halaman ini. Bos login sendiri di sana. STARKCorps tidak meminta dan tidak menyimpan password, token, atau cookie.</p>
 
   <article class="card akun">
     <div class="avatar av1" aria-hidden="true">S</div>
@@ -114,10 +118,10 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
       <span class="status" data-status="a1"><span class="dot wait"></span>Belum terhubung</span>
       <div class="meta"><span class="chip">Divisi: Konten</span></div>
       <div class="connect">
-        <a class="btn-link" href="https://muse.ai" target="_blank" rel="noopener noreferrer">Sambungkan — Login di muse.ai</a>
+        <a class="btn-link" href="https://muse.ai">▶ KLIK: Sambungkan — Login di muse.ai</a>
         <button class="btn-ghost" type="button" data-copy="a1">Sudah Login — Salin Perintah Tes</button>
         <button class="btn-ghost" type="button" data-confirm="a1">Saya Sudah Login Akun Ini</button>
-        <p class="kecil" data-msg="a1" role="status"></p>
+        <p class="kecil" data-msg="a1" role="status"></p><textarea class="tesbox" data-tes="a1" rows="6" readonly aria-label="Perintah tes Amerika 1"></textarea>
       </div>
       <ol class="steps">
         <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
@@ -136,10 +140,10 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
       <span class="status" data-status="a2"><span class="dot wait"></span>Belum terhubung</span>
       <div class="meta"><span class="chip">Divisi: Riset</span></div>
       <div class="connect">
-        <a class="btn-link" href="https://muse.ai" target="_blank" rel="noopener noreferrer">Sambungkan — Login di muse.ai</a>
+        <a class="btn-link" href="https://muse.ai">▶ KLIK: Sambungkan — Login di muse.ai</a>
         <button class="btn-ghost" type="button" data-copy="a2">Sudah Login — Salin Perintah Tes</button>
         <button class="btn-ghost" type="button" data-confirm="a2">Saya Sudah Login Akun Ini</button>
-        <p class="kecil" data-msg="a2" role="status"></p>
+        <p class="kecil" data-msg="a2" role="status"></p><textarea class="tesbox" data-tes="a2" rows="6" readonly aria-label="Perintah tes Amerika 2"></textarea>
       </div>
       <ol class="steps">
         <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
@@ -304,6 +308,8 @@ document.getElementById('form-perintah').addEventListener('submit',function(e){
 
 var TES={a1:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu Muse Amerika 1, divisi Konten. Balas persis: SIAP KONTEN. Jangan posting apa pun, jangan bayar apa pun.',
 a2:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu Muse Amerika 2, divisi Riset. Balas persis: SIAP RISET. Jangan posting apa pun, jangan bayar apa pun.'};
+document.querySelectorAll('[data-tes]').forEach(function(t){t.value=TES[t.getAttribute('data-tes')];t.addEventListener('click',function(){t.select();});});
+document.querySelectorAll('.btn-link').forEach(function(a){a.addEventListener('click',function(){a.textContent='Membuka muse.ai…';});});
 document.querySelectorAll('[data-copy]').forEach(function(b){
   b.addEventListener('click',function(){
     var id=b.getAttribute('data-copy');
