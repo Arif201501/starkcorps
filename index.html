@@ -1,61 +1,81 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STARKCorps — JARVIS & ULTRON</title><meta http-equiv="Cache-Control" content="no-cache"><style>
-:root{--bg:#0b1020;--panel:#131a30;--panel2:#18213c;--line:#263257;--text:#eef2ff;--muted:#a9b4d6;--gold:#e8c15a;--green:#3ddc97;--red:#ff7a7a;--blue:#6ea8ff}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;padding-bottom:36px}.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STARKCorps — Live</title><style>
+:root{--bg:#0b1020;--panel:#131a30;--panel2:#18213c;--line:#263257;--text:#eef2ff;--muted:#a9b4d6;--gold:#e8c15a;--green:#3ddc97;--yellow:#ffd166;--red:#ff7a7a}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;padding-bottom:36px}.wrap{max-width:560px;margin:0 auto;padding:0 16px}
 header{padding:24px 0 6px}.badge{display:inline-block;background:var(--gold);color:#1a1405;font-weight:800;font-size:12px;letter-spacing:.07em;padding:5px 11px;border-radius:999px}
-h1{font-size:36px;margin:10px 0 4px}h1 span{color:var(--gold)}.sub,.hint,.kecil{color:var(--muted)}section{margin-top:28px}h2{font-size:22px;margin-bottom:6px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.akun h3{font-size:18px}
-.status{display:inline-block;margin-top:8px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}.wait{color:var(--gold)}.ok{color:var(--green)}.lock{color:var(--red)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font:inherit;font-weight:800;cursor:pointer;padding:13px;text-align:center;text-decoration:none;margin-top:10px}
-.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line)}ol{padding-left:22px;color:var(--muted);margin-top:10px}li{margin:6px 0}
-textarea{width:100%;min-height:150px;margin-top:10px;background:#0b1020;color:var(--text);border:1px dashed var(--gold);border-radius:12px;padding:12px;font-size:13px}
-ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}ul li:last-child{border:0}
+h1{font-size:36px;margin:10px 0 4px}h1 span{color:var(--gold)}.sub,.hint,.kecil{color:var(--muted)}section{margin-top:26px}h2{font-size:21px;margin-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;transition:border-color .5s}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.hijau{background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.7);animation:pulse 1.6s infinite}
+.kuning{background:var(--yellow)}.merah{background:var(--red)}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
+.status{display:inline-block;margin-top:8px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
+.ok{color:var(--green)}.wait{color:var(--yellow)}.lock{color:var(--red)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font:inherit;font-weight:800;cursor:pointer;padding:12px;text-align:center;text-decoration:none;margin-top:10px}
+.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+ol{padding-left:22px;color:var(--muted);margin-top:10px}li{margin:6px 0}
+textarea{width:100%;min-height:130px;margin-top:10px;background:#0b1020;color:var(--text);border:1px dashed var(--gold);border-radius:12px;padding:12px;font-size:13px}
+ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;animation:masuk .5s ease}
+ul li:last-child{border:0}@keyframes masuk{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 .pill{flex:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
-.jujur{background:#123524;border:1px solid var(--green);border-radius:14px;padding:14px;margin-top:16px}
-footer{color:var(--muted);font-size:13px;text-align:center;margin-top:34px}@media(max-width:360px){h1{font-size:31px}.wrap{padding:0 12px}}
+.livebar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#123524;border:1px solid var(--green);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 </style></head><body><div class="wrap">
-<header><span class="badge">STARKCORPS ASLI — ANTREAN DRIVE</span><h1>STARK<span>Corps</span></h1>
-<p class="sub">3 akun Muse satu tempat. S.T.A.R.K komando, JARVIS konten, ULTRON riset. Sambungan nyata lewat antrean bersama di Google Drive bos.</p>
-<div class="jujur"><b>Cara nyambungnya beneran:</b> S.T.A.R.K menulis perintah ke file <b>antrean-starkcorps.json</b> di folder Drive STARKCorps. JARVIS/ULTRON cek file itu tiap 5 menit, kerjakan tugas divisinya, tulis hasil + heartbeat. Heartbeat pertama = bukti terhubung. Belum ada heartbeat = belum terhubung, tidak diklaim tersambung.</div></header>
+<header><span class="badge">STARKCORPS LIVE — ANTREAN DRIVE ASLI</span><h1>STARK<span>Corps</span></h1>
+<p class="sub">3 akun Muse satu tempat, status asli dari antrean bersama. Halaman ini refresh sendiri tiap 30 detik, tanpa reload.</p>
+<div class="livebar"><span><span class="dot hijau"></span><b>LIVE</b></span><span id="sinkron">Sinkron terakhir: memuat…</span><span id="hitung"></span></div></header>
 
-<section><h2>Akun &amp; Status Heartbeat (diperbarui S.T.A.R.K dari antrean)</h2>
-<article class="card akun"><h3>S.T.A.R.K — Komando</h3><p class="kecil">Bagi tugas, QC, lapor bos. Antrean Drive sudah dibuat + dites tulis-baca 13 Des 21:10 WIB.</p><span class="status ok">● Aktif — antrean jalan</span></article>
-<article class="card akun"><h3>JARVIS — Divisi Konten</h3><p class="kecil">Video, undangan, promosi.</p><span class="status wait">● Belum terhubung — menunggu heartbeat pertama</span>
-<ol><li>Buka muse.ai, login akun JARVIS sendiri (profil/Incognito baru biar sesi S.T.A.R.K aman).</li><li>Connect Google Drive akun bos yang sama.</li><li>Salin paket setup di bawah, tempel sekali di chat JARVIS, kirim. Dia balas SIAP KONTEN + heartbeat masuk antrean.</li></ol>
-<button class="btn" data-copy="jarvis">Salin Paket Setup JARVIS</button><p class="kecil" data-msg="jarvis"></p><textarea readonly data-text="jarvis" aria-label="Paket setup JARVIS"></textarea></article>
-<article class="card akun"><h3>ULTRON — Divisi Riset</h3><p class="kecil">Riset pasar, garapan, data.</p><span class="status wait">● Belum terhubung — menunggu heartbeat pertama</span>
-<ol><li>Buka muse.ai, login akun ULTRON sendiri (profil/Incognito baru biar sesi lain aman).</li><li>Connect Google Drive akun bos yang sama.</li><li>Salin paket setup di bawah, tempel sekali di chat ULTRON, kirim. Dia balas SIAP RISET + heartbeat masuk antrean.</li></ol>
-<button class="btn" data-copy="ultron">Salin Paket Setup ULTRON</button><p class="kecil" data-msg="ultron"></p><textarea readonly data-text="ultron" aria-label="Paket setup ULTRON"></textarea></article>
+<section><h2>Akun &amp; Heartbeat</h2><div id="akun"><div class="card">Memuat status asli…</div></div>
 <a class="btn btn2" href="https://muse.ai">Buka muse.ai</a></section>
 
-<section><h2>Muse Talk Antar Divisi</h2><p class="hint">Pesan antar agen lewat antrean Drive yang sama: perintah berisi dari, ke, tugas, status, hasil, waktu. Perintah tes sudah menunggu di antrean.</p>
-<div class="card"><ul><li><div>tes-20261213-001<div class="kecil">S.T.A.R.K → JARVIS · tes sambungan</div></div><span class="pill wait">Menunggu</span></li>
-<li><div>tes-20261213-002<div class="kecil">S.T.A.R.K → ULTRON · tes sambungan</div></div><span class="pill wait">Menunggu</span></li></ul></div></section>
+<section><h2>Muse Talk — Perintah Antar Divisi</h2><p class="hint">Semua perintah asli dari antrean, terbaru di atas. Status berubah sendiri saat agen bekerja.</p>
+<div class="card"><ul id="talk"><li>Memuat…</li></ul></div></section>
 
-<section><h2>Divisi</h2><div class="card"><ul>
-<li><div>Komando<div class="kecil">S.T.A.R.K</div></div><span class="pill ok">Aktif</span></li>
-<li><div>Konten<div class="kecil">JARVIS</div></div><span class="pill wait">Setup sekali</span></li>
-<li><div>Riset<div class="kecil">ULTRON</div></div><span class="pill wait">Setup sekali</span></li></ul></div></section>
+<section><h2>Setup Sekali (kalau belum terhubung)</h2>
+<article class="card"><h3>JARVIS — Konten</h3><ol><li>Login akun JARVIS di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share ke akun itu, ada di Shared with me.</li><li>Salin paket di bawah, tempel sekali di chat JARVIS. Dia balas SIAP KONTEN.</li></ol>
+<button class="btn" data-copy="jarvis">Salin Paket Setup JARVIS</button><p class="kecil" data-msg="jarvis"></p><textarea readonly data-text="jarvis"></textarea></article>
+<article class="card"><h3>ULTRON — Riset</h3><ol><li>Login akun ULTRON di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share ke akun itu, ada di Shared with me.</li><li>Salin paket di bawah, tempel sekali di chat ULTRON. Dia balas SIAP RISET.</li></ol>
+<button class="btn" data-copy="ultron">Salin Paket Setup ULTRON</button><p class="kecil" data-msg="ultron"></p><textarea readonly data-text="ultron"></textarea></article></section>
 
-<section><h2>Skill Bersama</h2><div class="card"><ul>
-<li><div>Riset Maksimal<div class="kecil">Bukti dulu baru garap</div></div><span class="pill ok">Di paket setup</span></li>
-<li><div>QC Nol Cacat<div class="kecil">Cek detail sebelum kirim</div></div><span class="pill ok">Di paket setup</span></li>
-<li><div>Segment Zero KlipLiar<div class="kecil">Skill S.T.A.R.K, transfer ke JARVIS menyusul</div></div><span class="pill ok">Siap</span></li></ul></div></section>
-
-<section><h2>Antrean &amp; Notifikasi</h2><div class="card"><ul>
-<li><div>Antrean Drive STARKCorps<div class="kecil">antrean-starkcorps.json + SETUP-JARVIS/ULTRON</div></div><span class="pill ok">Live</span></li>
-<li><div>JARVIS &amp; ULTRON<div class="kecil">Notifikasi penting: heartbeat pertama masuk</div></div><span class="pill wait">Menunggu bos setup</span></li></ul></div></section>
-
-<section><h2>Auto Approve Per Kategori</h2><div class="card"><ul>
-<li><div>Baca antrean, riset, tulis hasil<div class="kecil">Otomatis tiap 5 menit</div></div><span class="pill ok">Otomatis</span></li>
+<section><h2>Aturan Aman</h2><div class="card"><ul>
+<li><div>Baca antrean, riset, tulis hasil<div class="kecil">Otomatis</div></div><span class="pill ok">Otomatis</span></li>
 <li><div>Posting publik<div class="kecil">Izin bos dulu</div></div><span class="pill lock">Terkunci</span></li>
 <li><div>Pembayaran, password, OTP<div class="kecil">Selalu manual bos, tidak pernah disimpan</div></div><span class="pill lock">Terkunci</span></li></ul></div></section>
-
-<footer>STARKCorps · Pola banyak-akun ditiru, dibangun sendiri yang aman · Tanpa APK orang, tanpa simpan password/token/cookie</footer></div>
+<footer>STARKCorps · Data asli antrean Drive · Tanpa APK orang, tanpa simpan password/token/cookie</footer></div>
 <script>
-var PAKET={"jarvis": "# PAKET SETUP JARVIS — tempel sekali di chat akun JARVIS\n\nHalo, mulai sekarang nama kamu JARVIS, Divisi Konten STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen konten: video KlipLiar/LinToon, undangan digital, promosi.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akun bos yang sama: akun Google bos yang sama. Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"jarvis\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.jarvis (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-001: tulis heartbeat aktif + hasil \"SIAP KONTEN\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk ULTRON/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"jarvis\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset dulu sebelum garap, bukti angka sebelum klaim laku/FYP/menang.\n- Konten KlipLiar English/global, hook 2 detik, jangan ulang template yang sama terus.\n- QC independen nol cacat sebelum kirim/submit. Produk cacat jangan dikirim ke bos.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik/upload, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk/konten publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP KONTEN\n", "ultron": "# PAKET SETUP ULTRON — tempel sekali di chat akun ULTRON\n\nHalo, mulai sekarang nama kamu ULTRON, Divisi Riset STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen riset: riset pasar, garapan, lomba, data, tren.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akun bos yang sama: akun Google bos yang sama. Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"ultron\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.ultron (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-002: tulis heartbeat aktif + hasil \"SIAP RISET\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk JARVIS/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"ultron\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset semua lini dulu, bukti dulu baru garap. Klaim menang/laku/FYP wajib bukti angka terbaca, belum terbaca bilang belum kebaca.\n- Prioritas garapan: peluang menang nyata, gratis/aman, tanpa risiko akun/wallet, tanpa bayar/deposit.\n- QC independen nol cacat sebelum kirim/submit.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP RISET\n"};
-document.querySelectorAll('[data-text]').forEach(function(t){t.value=PAKET[t.getAttribute('data-text')];t.addEventListener('click',function(){t.select();});});
-document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-copy');var m=document.querySelector('[data-msg="'+id+'"]');
-function ok(){m.textContent='Paket setup tersalin. Tempel di chat akun itu, kirim.';}
-function gagal(){m.textContent='Salin otomatis gagal, tekan lama kotak teks di bawah lalu salin manual.';}
-if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PAKET[id]).then(ok,gagal);}else{var t=document.querySelector('[data-text="'+id+'"]');t.select();try{document.execCommand('copy');ok();}catch(e){gagal();}}});});
+var PAKET={"jarvis": "# PAKET SETUP JARVIS — tempel sekali di chat akun JARVIS\n\nHalo, mulai sekarang nama kamu JARVIS, Divisi Konten STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen konten: video KlipLiar/LinToon, undangan digital, promosi.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akunmu sendiri: Drive akunmu sendiri Folder STARKCorps sudah di-share ke email itu sebagai editor, cari di \"Shared with me\". Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"jarvis\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.jarvis (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-001: tulis heartbeat aktif + hasil \"SIAP KONTEN\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk ULTRON/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"jarvis\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset dulu sebelum garap, bukti angka sebelum klaim laku/FYP/menang.\n- Konten KlipLiar English/global, hook 2 detik, jangan ulang template yang sama terus.\n- QC independen nol cacat sebelum kirim/submit. Produk cacat jangan dikirim ke bos.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik/upload, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk/konten publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP KONTEN\n", "ultron": "# PAKET SETUP ULTRON — tempel sekali di chat akun ULTRON\n\nHalo, mulai sekarang nama kamu ULTRON, Divisi Riset STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen riset: riset pasar, garapan, lomba, data, tren.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akunmu sendiri: Drive akunmu sendiri Folder STARKCorps sudah di-share ke email itu sebagai editor, cari di \"Shared with me\". Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"ultron\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.ultron (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-002: tulis heartbeat aktif + hasil \"SIAP RISET\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk JARVIS/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"ultron\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset semua lini dulu, bukti dulu baru garap. Klaim menang/laku/FYP wajib bukti angka terbaca, belum terbaca bilang belum kebaca.\n- Prioritas garapan: peluang menang nyata, gratis/aman, tanpa risiko akun/wallet, tanpa bayar/deposit.\n- QC independen nol cacat sebelum kirim/submit.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP RISET\n"};
+var AGEN={stark:["S.T.A.R.K","Komando"],jarvis:["JARVIS","Divisi Konten"],ultron:["ULTRON","Divisi Riset"]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function umur(w){if(!w)return null;var t=new Date(w);if(isNaN(t))return null;return (Date.now()-t.getTime())/60000}
+function labelUmur(m){if(m==null)return"belum ada heartbeat";if(m<1)return"baru saja";if(m<60)return Math.round(m)+" menit lalu";return Math.round(m/60)+" jam lalu"}
+function jam(w){if(!w)return"-";var t=new Date(w);return isNaN(t)?esc(w):t.toLocaleString("id-ID",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB"}
+function render(d){
+ document.getElementById("sinkron").textContent="Sinkron terakhir: "+jam(d.sinkron);
+ var h="";
+ ["stark","jarvis","ultron"].forEach(function(k){var a=(d.heartbeat||{})[k]||{};var m=umur(a.waktu);
+  var warna=m==null?"merah":m<3?"hijau":m<10?"kuning":"merah";
+  var teks=m==null?"Belum terhubung":m<3?"Terhubung — hidup":m<10?"Terhubung — heartbeat mulai lama":"Heartbeat lama — mungkin mati";
+  var cls=warna==="hijau"?"ok":warna==="kuning"?"wait":"lock";
+  h+='<article class="card"><h3><span class="dot '+warna+'"></span>'+AGEN[k][0]+' — '+AGEN[k][1]+'</h3>'
+    +'<p class="kecil">'+esc(a.catatan||"")+'</p>'
+    +'<span class="status '+cls+'">'+teks+'</span> <span class="kecil">heartbeat '+labelUmur(m)+' ('+jam(a.waktu)+')</span></article>';});
+ document.getElementById("akun").innerHTML=h;
+ var cmds=(d.perintah||[]).slice().reverse();
+ document.getElementById("talk").innerHTML=cmds.length?cmds.map(function(c){
+  var cls=c.status==="selesai"?"ok":c.status==="dikerjakan"?"wait":c.status==="gagal"||c.status==="butuh-bos"?"lock":"wait";
+  return '<li><div><b>'+esc((AGEN[c.dari]||[c.dari])[0])+' → '+esc((AGEN[c.ke]||[c.ke])[0])+'</b><div class="kecil">'+esc(c.tugas)+'</div>'
+   +(c.hasil?'<div class="kecil">Hasil: '+esc(c.hasil)+'</div>':'')
+   +'<div class="kecil">'+esc(c.id)+' · '+jam(c.dibuat)+'</div></div><span class="pill '+cls+'">'+esc(c.status)+'</span></li>'}).join("")
+  :"<li>Belum ada perintah.</li>";
+}
+var sisa=30;
+function muat(){fetch("status.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render)
+ .catch(function(){document.getElementById("sinkron").textContent="Sinkron terakhir: gagal memuat, coba lagi otomatis";});sisa=30;}
+muat();setInterval(muat,30000);
+setInterval(function(){sisa--;document.getElementById("hitung").textContent="refresh "+Math.max(sisa,0)+" dtk";},1000);
+document.querySelectorAll("[data-text]").forEach(function(t){t.value=PAKET[t.getAttribute("data-text")];t.addEventListener("click",function(){t.select()})});
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-copy");var m=document.querySelector('[data-msg="'+id+'"]');
+ function ok(){m.textContent="Paket setup tersalin. Tempel di chat akun itu, kirim."}
+ function gagal(){m.textContent="Salin otomatis gagal, tekan lama kotak teks lalu salin manual."}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PAKET[id]).then(ok,gagal)}
+ else{var t=document.querySelector('[data-text="'+id+'"]');t.select();try{document.execCommand("copy");ok()}catch(e){gagal()}}})});
 </script></body></html>
