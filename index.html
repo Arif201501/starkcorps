@@ -68,6 +68,12 @@ ul.list li:first-child{padding-top:0}
 .bar-labels{display:flex;gap:8px;margin-top:6px}
 .bar-labels span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
 footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
+
+.connect{margin-top:14px;display:grid;gap:10px}
+.btn-link{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--gold);color:#1a1405;font-weight:800;text-decoration:none;padding:12px;text-align:center}
+.btn-ghost{min-height:52px;border-radius:14px;background:var(--panel2);color:var(--text);border:1px solid var(--line);font:inherit;font-weight:700;cursor:pointer;padding:12px;width:100%}
+.steps{color:var(--muted);font-size:14px;margin-top:10px;padding-left:20px}
+.steps li{margin:4px 0}
 @media (max-width:360px){h1{font-size:30px}.wrap{padding:0 12px}nav.tabs a{padding:10px 11px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.switch::after{transition:none}}
 </style>
@@ -75,7 +81,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
 <body>
 <div class="wrap">
 <header>
-  <span class="badge">CONTOH KECIL</span>
+  <span class="badge">TOMBOL SAMBUNG NYATA</span>
   <h1>STARK<span>Corps</span></h1>
   <p class="sub">S.T.A.R.K ngobrol dan memberi perintah langsung ke 2 akun Muse Amerika bos. Total 3 Muse, satu tempat komando.</p>
 </header>
@@ -88,7 +94,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
 
 <section id="akun">
   <h2>3 Akun Muse</h2>
-  <p class="hint">Status contoh. Akun Amerika belum terhubung di contoh ini, tidak ada login yang dilakukan.</p>
+  <p class="hint">Tombol Sambungkan membuka muse.ai resmi di tab baru. Bos login sendiri di sana. STARKCorps tidak meminta dan tidak menyimpan password, token, atau cookie.</p>
 
   <article class="card akun">
     <div class="avatar av1" aria-hidden="true">S</div>
@@ -105,8 +111,20 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
     <div>
       <h3>Muse Amerika 1</h3>
       <p class="peran">Dari teman Amerika bos. Rencana divisi: video dan konten.</p>
-      <span class="status"><span class="dot wait"></span>Belum terhubung</span>
-      <div class="meta"><span class="chip">Divisi: Konten</span><span class="chip">Sesi contoh: 0</span></div>
+      <span class="status" data-status="a1"><span class="dot wait"></span>Belum terhubung</span>
+      <div class="meta"><span class="chip">Divisi: Konten</span></div>
+      <div class="connect">
+        <a class="btn-link" href="https://muse.ai" target="_blank" rel="noopener noreferrer">Sambungkan — Login di muse.ai</a>
+        <button class="btn-ghost" type="button" data-copy="a1">Sudah Login — Salin Perintah Tes</button>
+        <button class="btn-ghost" type="button" data-confirm="a1">Saya Sudah Login Akun Ini</button>
+        <p class="kecil" data-msg="a1" role="status"></p>
+      </div>
+      <ol class="steps">
+        <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
+        <li>Balik ke sini, klik Salin Perintah Tes.</li>
+        <li>Tempel perintah itu di chat akun tersebut, kirim.</li>
+        <li>Akun membalas siap divisi Konten = sambungan terbukti.</li>
+      </ol>
     </div>
   </article>
 
@@ -115,8 +133,20 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
     <div>
       <h3>Muse Amerika 2</h3>
       <p class="peran">Dari teman Amerika bos. Rencana divisi: riset dan garapan.</p>
-      <span class="status"><span class="dot wait"></span>Belum terhubung</span>
-      <div class="meta"><span class="chip">Divisi: Riset</span><span class="chip">Sesi contoh: 0</span></div>
+      <span class="status" data-status="a2"><span class="dot wait"></span>Belum terhubung</span>
+      <div class="meta"><span class="chip">Divisi: Riset</span></div>
+      <div class="connect">
+        <a class="btn-link" href="https://muse.ai" target="_blank" rel="noopener noreferrer">Sambungkan — Login di muse.ai</a>
+        <button class="btn-ghost" type="button" data-copy="a2">Sudah Login — Salin Perintah Tes</button>
+        <button class="btn-ghost" type="button" data-confirm="a2">Saya Sudah Login Akun Ini</button>
+        <p class="kecil" data-msg="a2" role="status"></p>
+      </div>
+      <ol class="steps">
+        <li>Klik Sambungkan, login akun ini sendiri di muse.ai.</li>
+        <li>Balik ke sini, klik Salin Perintah Tes.</li>
+        <li>Tempel perintah itu di chat akun tersebut, kirim.</li>
+        <li>Akun membalas siap divisi Riset = sambungan terbukti.</li>
+      </ol>
     </div>
   </article>
 </section>
@@ -232,7 +262,7 @@ footer{margin-top:34px;color:var(--muted);font-size:13px;text-align:center}
   </div>
 </section>
 
-<footer>STARKCorps contoh kecil · Belum terhubung ke akun asli · Bos nilai dulu</footer>
+<footer>STARKCorps · Tombol sambung membuka muse.ai resmi · Login hanya bos · Tanpa simpan password/token/cookie</footer>
 </div>
 
 <script>
@@ -270,6 +300,38 @@ document.getElementById('form-perintah').addEventListener('submit',function(e){
   nli.appendChild(nk); nli.appendChild(npill);
   document.getElementById('notif-list').prepend(nli);
   document.getElementById('tugas').value='';
+});
+
+var TES={a1:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu Muse Amerika 1, divisi Konten. Balas persis: SIAP KONTEN. Jangan posting apa pun, jangan bayar apa pun.',
+a2:'Halo, ini perintah tes STARKCorps dari S.T.A.R.K komando. Kamu Muse Amerika 2, divisi Riset. Balas persis: SIAP RISET. Jangan posting apa pun, jangan bayar apa pun.'};
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.getAttribute('data-copy');
+    var msg=document.querySelector('[data-msg="'+id+'"]');
+    function ok(){msg.textContent='Perintah tes tersalin. Tempel di chat akun itu di muse.ai, lalu kirim.';}
+    function gagal(){msg.textContent='Salin otomatis gagal. Perintah tes: '+TES[id];}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(TES[id]).then(ok,gagal);}
+    else{
+      var ta=document.createElement('textarea');ta.value=TES[id];document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');ok();}catch(e){gagal();}
+      ta.remove();
+    }
+  });
+});
+function tandai(id){
+  var st=document.querySelector('[data-status="'+id+'"]');
+  if(st){st.innerHTML='<span class="dot"></span>Login terkonfirmasi bos';}
+}
+['a1','a2'].forEach(function(id){
+  try{if(localStorage.getItem('starkcorps-'+id)==='login')tandai(id);}catch(e){}
+});
+document.querySelectorAll('[data-confirm]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.getAttribute('data-confirm');
+    try{localStorage.setItem('starkcorps-'+id,'login');}catch(e){}
+    tandai(id);
+    document.querySelector('[data-msg="'+id+'"]').textContent='Dicatat di HP ini saja. Tidak ada password, token, atau cookie yang disimpan.';
+  });
 });
 document.getElementById('kill').addEventListener('click',function(){
   this.textContent='Berhenti ✓'; this.disabled=true;
