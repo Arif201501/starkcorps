@@ -3,79 +3,197 @@
 *{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif;padding-bottom:36px}.wrap{max-width:560px;margin:0 auto;padding:0 16px}
 header{padding:24px 0 6px}.badge{display:inline-block;background:var(--gold);color:#1a1405;font-weight:800;font-size:12px;letter-spacing:.07em;padding:5px 11px;border-radius:999px}
 h1{font-size:36px;margin:10px 0 4px}h1 span{color:var(--gold)}.sub,.hint,.kecil{color:var(--muted)}section{margin-top:26px}h2{font-size:21px;margin-bottom:6px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;transition:border-color .5s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
-.hijau{background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.7);animation:pulse 1.6s infinite}
-.kuning{background:var(--yellow)}.merah{background:var(--red)}
+.hijau{background:var(--green);box-shadow:0 0 0 0 rgba(61,220,151,.7);animation:pulse 1.6s infinite}.kuning{background:var(--yellow)}.merah{background:var(--red)}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
 .status{display:inline-block;margin-top:8px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700}
 .ok{color:var(--green)}.wait{color:var(--yellow)}.lock{color:var(--red)}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--gold);color:#1a1405;font:inherit;font-weight:800;cursor:pointer;padding:12px;text-align:center;text-decoration:none;margin-top:10px}
-.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn2{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btnstop{background:#3a1620;color:var(--red);border:1px solid var(--red)}
+.btnrow{display:flex;gap:10px}.btnrow .btn{flex:1}
 ol{padding-left:22px;color:var(--muted);margin-top:10px}li{margin:6px 0}
-textarea{width:100%;min-height:130px;margin-top:10px;background:#0b1020;color:var(--text);border:1px dashed var(--gold);border-radius:12px;padding:12px;font-size:13px}
-ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;animation:masuk .5s ease}
-ul li:last-child{border:0}@keyframes masuk{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+textarea,input,select{width:100%;margin-top:10px;background:#0b1020;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:15px}
+textarea{min-height:110px}.paket{min-height:130px;border-style:dashed;border-color:var(--gold);font-size:13px}
+ul{list-style:none}ul li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+ul li:last-child{border:0}.pill{flex:none;align-self:flex-start;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
 .livebar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#123524;border:1px solid var(--green);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}nav a{color:var(--text);text-decoration:none;background:var(--panel2);border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px}.bar{flex:1;background:var(--gold);border-radius:8px 8px 0 0;min-height:6px;position:relative}
+.bar span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:12px;font-weight:800}
+.barlabels{display:flex;gap:8px}.barlabels div{flex:1;text-align:center;color:var(--muted);font-size:11px}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch{width:58px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);position:relative;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch.on{background:#123524;border-color:var(--green)}.switch.on::after{left:27px;background:var(--green)}
+.switch:disabled{opacity:.45;cursor:not-allowed}
 footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
 </style></head><body><div class="wrap">
-<header><span class="badge">STARKCORPS LIVE — ANTREAN DRIVE ASLI</span><h1>STARK<span>Corps</span></h1>
-<p class="sub">3 akun Muse satu tempat, status asli dari antrean bersama. Halaman ini refresh sendiri tiap 30 detik, tanpa reload.</p>
-<div class="livebar"><span><span class="dot hijau"></span><b>LIVE</b></span><span id="sinkron">Sinkron terakhir: memuat…</span><span id="hitung"></span></div></header>
+<header><span class="badge">STARKCorps LIVE — DATA ASLI, BUKAN CONTOH</span><h1>STARK<span>Corps</span></h1>
+<p class="sub">3 akun Muse satu tempat. Status, antrean, dan hasil asli dari antrean bersama. Refresh sendiri tiap 30 detik.</p>
+<div class="livebar"><span><span class="dot hijau"></span><b>LIVE</b></span><span id="sinkron">Sinkron terakhir: memuat…</span><span id="hitung"></span></div>
+<nav><a href="#akun-s">Akun</a><a href="#talk-s">Muse Talk</a><a href="#antrean-s">Antrean</a><a href="#divisi-s">Divisi</a><a href="#skill-s">Skill</a><a href="#stok-s">Stok</a><a href="#notif-s">Notifikasi</a><a href="#approve-s">Auto Approve</a><a href="#monitor-s">Monitor</a><a href="#butuh-s">Butuh Bos</a></nav></header>
 
-<section><h2>Akun &amp; Heartbeat</h2><div id="akun"><div class="card">Memuat status asli…</div></div>
+<section id="akun-s"><h2>1. Akun &amp; Heartbeat</h2><div id="akun"><div class="card">Memuat status asli…</div></div>
 <a class="btn btn2" href="https://muse.ai">Buka muse.ai</a></section>
 
-<section><h2>Muse Talk — Perintah Antar Divisi</h2><p class="hint">Semua perintah asli dari antrean, terbaru di atas. Status berubah sendiri saat agen bekerja.</p>
-<div class="card"><ul id="talk"><li>Memuat…</li></ul></div></section>
+<section id="talk-s"><h2>2. Muse Talk — Kirim Perintah</h2>
+<div class="card"><p class="hint">Tulis perintah, pilih tujuan, tekan Kirim. Halaman GitHub terbuka dengan perintah sudah terisi — bos tekan <b>Submit new issue</b> di sana (login GitHub akun bos). Itu pengaman nyata: sinkron hanya menerima perintah dari akun GitHub bos, lalu memasukkannya ke antrean dalam ±1 menit. Dashboard statis tidak bisa menulis Drive langsung, jadi jalur ini yang aman dan benar-benar bekerja.</p>
+<label class="kecil">Tujuan</label><select id="ke"><option value="jarvis">JARVIS — Divisi Konten</option><option value="ultron">ULTRON — Divisi Riset</option><option value="stark">S.T.A.R.K — Komando</option></select>
+<label class="kecil">Perintah</label><textarea id="tugas" placeholder="Contoh: bikin video lucu 20 detik, jangan upload dulu"></textarea>
+<button class="btn" id="kirim">Kirim Perintah</button><p class="kecil" id="kirim-msg"></p></div>
+<p class="hint">Percakapan antar divisi terbaru:</p><div class="card"><ul id="talk"><li>Memuat…</li></ul></div></section>
+
+<section id="antrean-s"><h2>3. Antrean Perintah</h2><div class="card"><ul id="antrean"><li>Memuat…</li></ul></div></section>
+
+<section id="divisi-s"><h2>4. Divisi</h2><div id="divisi"></div></section>
+
+<section id="skill-s"><h2>5. Skill Bersama</h2><p class="hint">Tombol salin benar-benar menyalin paket skill. Tempel di chat akun tujuan untuk transfer cara kerja.</p><div id="skill"></div></section>
+
+<section id="stok-s"><h2>6. Stok Konten</h2><p class="hint">Dari hasil perintah Divisi Konten yang selesai di antrean asli.</p><div class="card"><ul id="stok"><li>Memuat…</li></ul></div></section>
+
+<section id="notif-s"><h2>7. Notifikasi Penting</h2><div class="card"><ul id="notif"><li>Memuat…</li></ul></div></section>
+
+<section id="approve-s"><h2>8. Auto Approve &amp; Berhenti Darurat</h2>
+<div class="card" id="autoapprove"></div>
+<div class="card"><h3>Berhenti darurat per divisi</h3><p class="hint">Menulis perintah STOP asli ke antrean lewat jalur yang sama (tekan Submit di GitHub).</p>
+<div class="btnrow"><button class="btn btnstop" data-stop="jarvis">STOP JARVIS</button><button class="btn btnstop" data-stop="ultron">STOP ULTRON</button></div></div></section>
+
+<section id="monitor-s"><h2>9. Monitor Sesi</h2><div class="card"><p class="hint">Grafik jumlah perintah asli per hari dari antrean. Bukan angka contoh.</p><div id="monitor"></div></div></section>
+
+<section id="butuh-s"><h2>10. Butuh Bos</h2><p class="hint">Perintah berstatus butuh-bos. Setujui = kembali dikerjakan, Tolak = dibatalkan. Keduanya menulis ke antrean lewat jalur GitHub yang sama.</p><div class="card"><ul id="butuh"><li>Memuat…</li></ul></div></section>
 
 <section><h2>Setup Sekali (kalau belum terhubung)</h2>
-<article class="card"><h3>JARVIS — Konten</h3><ol><li>Login akun JARVIS di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share ke akun itu, ada di Shared with me.</li><li>Salin paket di bawah, tempel sekali di chat JARVIS. Dia balas SIAP KONTEN.</li></ol>
-<button class="btn" data-copy="jarvis">Salin Paket Setup JARVIS</button><p class="kecil" data-msg="jarvis"></p><textarea readonly data-text="jarvis"></textarea></article>
-<article class="card"><h3>ULTRON — Riset</h3><ol><li>Login akun ULTRON di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share ke akun itu, ada di Shared with me.</li><li>Salin paket di bawah, tempel sekali di chat ULTRON. Dia balas SIAP RISET.</li></ol>
-<button class="btn" data-copy="ultron">Salin Paket Setup ULTRON</button><p class="kecil" data-msg="ultron"></p><textarea readonly data-text="ultron"></textarea></article></section>
+<article class="card"><h3>JARVIS — Konten</h3><ol><li>Login akun JARVIS di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share, ada di Shared with me.</li><li>Salin paket, tempel sekali di chat JARVIS. Dia balas SIAP KONTEN.</li></ol>
+<button class="btn" data-copy="jarvis">Salin Paket Setup JARVIS</button><p class="kecil" data-msg="jarvis"></p><textarea readonly class="paket" data-text="jarvis"></textarea></article>
+<article class="card"><h3>ULTRON — Riset</h3><ol><li>Login akun ULTRON di muse.ai (profil/Incognito baru).</li><li>Connect Google Drive akunnya sendiri. Folder STARKCorps sudah di-share, ada di Shared with me.</li><li>Salin paket, tempel sekali di chat ULTRON. Dia balas SIAP RISET.</li></ol>
+<button class="btn" data-copy="ultron">Salin Paket Setup ULTRON</button><p class="kecil" data-msg="ultron"></p><textarea readonly class="paket" data-text="ultron"></textarea></article></section>
 
-<section><h2>Aturan Aman</h2><div class="card"><ul>
-<li><div>Baca antrean, riset, tulis hasil<div class="kecil">Otomatis</div></div><span class="pill ok">Otomatis</span></li>
-<li><div>Posting publik<div class="kecil">Izin bos dulu</div></div><span class="pill lock">Terkunci</span></li>
-<li><div>Pembayaran, password, OTP<div class="kecil">Selalu manual bos, tidak pernah disimpan</div></div><span class="pill lock">Terkunci</span></li></ul></div></section>
+<section><h2>Jujur: yang belum bisa</h2><div class="card"><ul>
+<li><div>Kirim perintah tanpa tekan Submit di GitHub<div class="kecil">Belum bisa. Dashboard statis tidak punya kunci aman untuk menulis Drive; kunci yang ditanam di halaman publik bisa dipakai siapa pun memerintah JARVIS/ULTRON. Jalur issue akun bos adalah pengamannya.</div></div><span class="pill wait">Belum bisa</span></li>
+<li><div>Login/OTP/pembayaran otomatis<div class="kecil">Sengaja tidak bisa. Selalu manual bos.</div></div><span class="pill lock">Terkunci</span></li></ul></div></section>
 <footer>STARKCorps · Data asli antrean Drive · Tanpa APK orang, tanpa simpan password/token/cookie</footer></div>
 <script>
 var PAKET={"jarvis": "# PAKET SETUP JARVIS — tempel sekali di chat akun JARVIS\n\nHalo, mulai sekarang nama kamu JARVIS, Divisi Konten STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen konten: video KlipLiar/LinToon, undangan digital, promosi.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akunmu sendiri: Drive akunmu sendiri Folder STARKCorps sudah di-share ke email itu sebagai editor, cari di \"Shared with me\". Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"jarvis\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.jarvis (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-001: tulis heartbeat aktif + hasil \"SIAP KONTEN\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk ULTRON/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"jarvis\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset dulu sebelum garap, bukti angka sebelum klaim laku/FYP/menang.\n- Konten KlipLiar English/global, hook 2 detik, jangan ulang template yang sama terus.\n- QC independen nol cacat sebelum kirim/submit. Produk cacat jangan dikirim ke bos.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik/upload, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk/konten publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP KONTEN\n", "ultron": "# PAKET SETUP ULTRON — tempel sekali di chat akun ULTRON\n\nHalo, mulai sekarang nama kamu ULTRON, Divisi Riset STARKCorps. Bos adalah Arif Astina (dipanggil bos). Komando pusat adalah S.T.A.R.K di akun utama bos. Kamu agen riset: riset pasar, garapan, lomba, data, tren.\n\n## Sambungan STARKCorps (wajib, ini jalur perintah resmi)\n1. Connect Google Drive akunmu sendiri: Drive akunmu sendiri Folder STARKCorps sudah di-share ke email itu sebagai editor, cari di \"Shared with me\". Bos yang login/approve connect-nya sendiri, kamu jangan minta password/OTP/token/cookie.\n2. Di Drive ada folder \"STARKCorps\" berisi file \"antrean-starkcorps.json\". Itu antrean perintah bersama.\n3. Anti-tabrakan tulis: sebelum menulis antrean, baca ulang file terbaru, ubah hanya heartbeat + perintah milikmu, lalu tulis. Kalau hasil tulisanmu menimpa perubahan agen lain, ulangi dari baca ulang. Beri jeda acak 0-60 detik tiap cek.\n4. Buat cron/cek terjadwal tiap 5 menit: baca antrean-starkcorps.json, kerjakan HANYA perintah dengan \"ke\":\"ultron\" dan status \"menunggu\". Ubah status jadi \"dikerjakan\" saat mulai, lalu \"selesai\"/\"gagal\"/\"butuh-bos\" + isi \"hasil\" ringkas berbukti (link/file/angka) + waktu selesai. Perbarui heartbeat.ultron (status aktif + waktu sekarang WIB) tiap cek.\n5. Perintah tes pertama id tes-20261213-002: tulis heartbeat aktif + hasil \"SIAP RISET\". Itu bukti kamu terhubung.\n6. Muse Talk antar divisi lewat file yang sama: pesan untuk JARVIS/S.T.A.R.K ditulis sebagai perintah baru dengan \"ke\" tujuan dan \"dari\":\"ultron\". Jangan mengubah perintah agen lain.\n\n## Aturan bos (wajib)\n- Bahasa Indonesia standar kasual, panggil bos. Riset semua lini dulu, bukti dulu baru garap. Klaim menang/laku/FYP wajib bukti angka terbaca, belum terbaca bilang belum kebaca.\n- Prioritas garapan: peluang menang nyata, gratis/aman, tanpa risiko akun/wallet, tanpa bayar/deposit.\n- QC independen nol cacat sebelum kirim/submit.\n- DILARANG tanpa perintah eksplisit bos di chat ini: posting publik, pembayaran/beli, password/OTP/token/seed, login akun orang lain, share file Drive ke siapa pun.\n- Kembang tahu itu pribadi bos, jangan sangkutpautkan ke produk publik.\n- Kalau tugas butuh bos (login, bayar, posting, keputusan), tulis status \"butuh-bos\" di antrean dan berhenti di situ.\n\nKalau paham dan Drive sudah connect + cron cek antrean sudah dibuat, balas persis: SIAP RISET\n"};
-var AGEN={stark:["S.T.A.R.K","Komando"],jarvis:["JARVIS","Divisi Konten"],ultron:["ULTRON","Divisi Riset"]};
+var SKILL={"riset-maksimal": ["Riset Maksimal", "Riset semua lini, bukti dulu baru garap", "PAKET SKILL RISET MAKSIMAL STARKCorps — tempel di chat agen tujuan.\nAturan: sebelum garap apa pun, riset dulu semua lini relevan (web, sosmed, platform, aturan domain/lomba). Amati-tiru-modifikasi yang terbaik, gabungkan, target mengalahkan referensi. Klaim laku/FYP/menang wajib bukti angka terbaca; belum terbaca bilang belum kebaca. Tulis catatan riset singkat: fakta, sumber, risiko, keputusan. Baru garap."], "qc": ["QC Nol Cacat", "Cek detail, screenshot HP, perbaiki akar", "PAKET SKILL QC STARKCorps — tempel di chat agen tujuan.\nAturan: semua garapan dicek QC independen sebelum kirim/submit. Hanya LOLOS 0 FATAL + 0 MINOR yang boleh kirim; LOLOS DENGAN CATATAN tidak lolos. Cek seperti bos melihat: tampilan HP dari link live, teks, tombol, link, aturan domain. Produk cacat jangan dikirim. Kalau jelek, bilang jelek duluan + daftar cacat + perbaikan akar."], "antislop": ["Antislop Indonesia", "Tulisan natural, tidak kedengaran AI", "PAKET SKILL ANTISLOP STARKCorps — tempel di chat agen tujuan.\nAturan: Bahasa Indonesia standar kasual, panggil bos, tanpa lo/gue di kerjaan, tanpa ngapak. Hindari pola tulisan AI: pembuka klise, daftar berlebihan, kata 'tentu saja', penutup generik. Tulis langsung, konkret, angka terbukti. Jangan bilang terbaik di dunia/lolos QC/maksimal sebagai bukti kualitas."], "konten": ["Konten KlipLiar/LinToon", "Hook 2 detik, struktur baru, QC dulu", "PAKET SKILL KONTEN STARKCorps — tempel di chat agen tujuan.\nKlipLiar English/global: riset pola viral dulu, hook 2 detik, subtitle terbakar, frame 0 thumbnail, struktur berbeda tiap video jangan template berulang, cek metadata aspect ratio + klasifikasi Short sebelum lapor upload. LinToon Bahasa Indonesia, suara manusia, gerakan lancar, adegan padat, satu take cross-dissolve. Posting publik hanya izin bos."]};
+var AGEN={stark:["S.T.A.R.K","Komando","Bagi tugas, QC, lapor bos"],jarvis:["JARVIS","Divisi Konten","Video, undangan, promosi"],ultron:["ULTRON","Divisi Riset","Riset pasar, garapan, data, tren"],"bos-dashboard":["BOS","Dashboard","Perintah langsung bos"]};
+var DATA=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function umur(w){if(!w)return null;var t=new Date(w);if(isNaN(t))return null;return (Date.now()-t.getTime())/60000}
-function labelUmur(m){if(m==null)return"belum ada heartbeat";if(m<1)return"baru saja";if(m<60)return Math.round(m)+" menit lalu";return Math.round(m/60)+" jam lalu"}
+function umur(w){if(!w)return null;var t=new Date(w);return isNaN(t)?null:(Date.now()-t.getTime())/60000}
+function labelUmur(m){if(m==null)return"belum ada heartbeat";if(m<1)return"baru saja";if(m<60)return Math.round(m)+" menit lalu";if(m<1440)return Math.round(m/60)+" jam lalu";return Math.round(m/1440)+" hari lalu"}
 function jam(w){if(!w)return"-";var t=new Date(w);return isNaN(t)?esc(w):t.toLocaleString("id-ID",{timeZone:"Asia/Jakarta",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" WIB"}
-function render(d){
+function nama(k){return (AGEN[k]||[k])[0]}
+function pill(st){var cls=st==="selesai"?"ok":st==="gagal"||st==="butuh-bos"?"lock":"wait";return '<span class="pill '+cls+'">'+esc(st)+'</span>'}
+function barisPerintah(c,hasil){return '<li><div><b>'+esc(nama(c.dari))+' → '+esc(nama(c.ke))+'</b><div class="kecil">'+esc(c.tugas)+'</div>'
+ +(hasil&&c.hasil?'<div class="kecil">Hasil: '+esc(c.hasil)+'</div>':'')
+ +'<div class="kecil">'+esc(c.id)+' · '+jam(c.dibuat)+(c.selesai?' · selesai '+jam(c.selesai):'')+'</div></div>'+pill(c.status)+'</li>'}
+function kirimIssue(judul,payload){
+ var body="Perintah dari dashboard STARKCorps. Tekan Submit new issue untuk mengirim ke antrean.\n\n```json\n"+JSON.stringify(payload,null,2)+"\n```";
+ var url="https://github.com/Arif201501/starkcorps/issues/new?labels=starkcorps-perintah&title="+encodeURIComponent(judul)+"&body="+encodeURIComponent(body);
+ window.open(url,"_blank");
+}
+function render(d){DATA=d;
  document.getElementById("sinkron").textContent="Sinkron terakhir: "+jam(d.sinkron);
- var h="";
- ["stark","jarvis","ultron"].forEach(function(k){var a=(d.heartbeat||{})[k]||{};var m=umur(a.waktu);
+ var cmds=(d.perintah||[]).slice().reverse();
+ // 1 akun
+ document.getElementById("akun").innerHTML=["stark","jarvis","ultron"].map(function(k){
+  var a=(d.heartbeat||{})[k]||{},m=umur(a.waktu);
   var warna=m==null?"merah":m<3?"hijau":m<10?"kuning":"merah";
   var teks=m==null?"Belum terhubung":m<3?"Terhubung — hidup":m<10?"Terhubung — heartbeat mulai lama":"Heartbeat lama — mungkin mati";
   var cls=warna==="hijau"?"ok":warna==="kuning"?"wait":"lock";
-  h+='<article class="card"><h3><span class="dot '+warna+'"></span>'+AGEN[k][0]+' — '+AGEN[k][1]+'</h3>'
-    +'<p class="kecil">'+esc(a.catatan||"")+'</p>'
-    +'<span class="status '+cls+'">'+teks+'</span> <span class="kecil">heartbeat '+labelUmur(m)+' ('+jam(a.waktu)+')</span></article>';});
- document.getElementById("akun").innerHTML=h;
- var cmds=(d.perintah||[]).slice().reverse();
- document.getElementById("talk").innerHTML=cmds.length?cmds.map(function(c){
-  var cls=c.status==="selesai"?"ok":c.status==="dikerjakan"?"wait":c.status==="gagal"||c.status==="butuh-bos"?"lock":"wait";
-  return '<li><div><b>'+esc((AGEN[c.dari]||[c.dari])[0])+' → '+esc((AGEN[c.ke]||[c.ke])[0])+'</b><div class="kecil">'+esc(c.tugas)+'</div>'
-   +(c.hasil?'<div class="kecil">Hasil: '+esc(c.hasil)+'</div>':'')
-   +'<div class="kecil">'+esc(c.id)+' · '+jam(c.dibuat)+'</div></div><span class="pill '+cls+'">'+esc(c.status)+'</span></li>'}).join("")
-  :"<li>Belum ada perintah.</li>";
+  var last=cmds.filter(function(c){return c.ke===k})[0];
+  return '<article class="card"><h3><span class="dot '+warna+'"></span>'+AGEN[k][0]+' — '+AGEN[k][1]+'</h3>'
+   +'<p class="kecil">'+esc(AGEN[k][2])+'. '+esc(a.catatan||"")+'</p>'
+   +'<span class="status '+cls+'">'+teks+'</span> <span class="kecil">heartbeat '+labelUmur(m)+' ('+jam(a.waktu)+')</span>'
+   +(last?'<p class="kecil">Tugas terakhir: '+esc(last.tugas.slice(0,140))+' ('+esc(last.status)+')</p>':'<p class="kecil">Belum ada tugas.</p>')+'</article>'}).join("");
+ // 2 talk + 3 antrean
+ document.getElementById("talk").innerHTML=cmds.length?cmds.slice(0,8).map(function(c){return barisPerintah(c,true)}).join(""):"<li>Belum ada perintah.</li>";
+ document.getElementById("antrean").innerHTML=cmds.length?cmds.map(function(c){return barisPerintah(c,true)}).join(""):"<li>Antrean kosong.</li>";
+ // 4 divisi
+ document.getElementById("divisi").innerHTML=["stark","jarvis","ultron"].map(function(k){
+  var mine=cmds.filter(function(c){return c.ke===k});
+  var aktif=mine.filter(function(c){return c.status==="menunggu"||c.status==="dikerjakan"}).length;
+  var selesai=mine.filter(function(c){return c.status==="selesai"}).length;
+  return '<article class="card"><h3>'+AGEN[k][1]+' — '+AGEN[k][0]+'</h3><p class="kecil">Wilayah: '+esc(AGEN[k][2])+'</p>'
+   +'<span class="status ok">'+selesai+' selesai</span> <span class="status wait">'+aktif+' aktif/menunggu</span></article>'}).join("");
+ // 6 stok konten
+ var stok=cmds.filter(function(c){return c.ke==="jarvis"&&c.status==="selesai"&&c.hasil});
+ document.getElementById("stok").innerHTML=stok.length?stok.map(function(c){
+  return '<li><div><b>'+esc(c.tugas.slice(0,90))+'</b><div class="kecil">'+esc(c.hasil)+'</div><div class="kecil">'+jam(c.selesai||c.dibuat)+'</div></div>'+pill("stok")+'</li>'}).join("")
+  :"<li>Belum ada stok konten selesai.</li>";
+ // 7 notifikasi
+ var notif=[];
+ cmds.forEach(function(c){if(c.status==="selesai"||c.status==="gagal"||c.status==="butuh-bos")
+  notif.push({w:c.selesai||c.dibuat,t:nama(c.ke)+" "+c.status+": "+(c.hasil||c.tugas).slice(0,140),st:c.status})});
+ ["jarvis","ultron"].forEach(function(k){var m=umur(((d.heartbeat||{})[k]||{}).waktu);
+  if(m==null)notif.push({w:null,t:nama(k)+" belum terhubung",st:"butuh-bos"});
+  else if(m>=10)notif.push({w:((d.heartbeat||{})[k]||{}).waktu,t:nama(k)+" heartbeat mati "+labelUmur(m),st:"gagal"})});
+ notif.sort(function(a,b){return String(b.w||"").localeCompare(String(a.w||""))});
+ document.getElementById("notif").innerHTML=notif.length?notif.slice(0,10).map(function(n){
+  return '<li><div>'+esc(n.t)+'<div class="kecil">'+jam(n.w)+'</div></div>'+pill(n.st)+'</li>'}).join(""):"<li>Tidak ada notifikasi penting.</li>";
+ // 8 auto approve
+ var aa=d.autoapprove||{};
+ var rows=[["riset","Riset & baca data publik",false],["baca_data","Baca antrean & file bersama",false],
+  ["tulis_hasil","Tulis hasil ke antrean",false],["posting","Posting publik",true],
+  ["pembayaran","Pembayaran / beli",true],["password_otp","Password / OTP",true]];
+ document.getElementById("autoapprove").innerHTML="<h3>Auto approve per kategori</h3>"
+  +'<p class="hint">Tiga kategori aman bisa bos ubah (tersimpan asli di antrean lewat jalur GitHub). Tiga terakhir terkunci manual bos, tidak bisa dibuka dari dashboard.</p>'
+  +rows.map(function(r){var on=!!aa[r[0]];
+   return '<div class="toggle"><div>'+r[1]+'<div class="kecil">'+(r[2]?"Terkunci manual bos":on?"Otomatis":"Minta izin bos")+'</div></div>'
+   +'<button class="switch '+(on?"on":"")+'" data-aa="'+r[0]+'" '+(r[2]?"disabled":"")+' aria-label="'+r[1]+'"></button></div>'}).join("");
+ document.querySelectorAll("[data-aa]").forEach(function(b){b.addEventListener("click",function(){
+  var cfg=Object.assign({},(DATA.autoapprove||{}));cfg[b.getAttribute("data-aa")]=!cfg[b.getAttribute("data-aa")];
+  kirimIssue("[STARKCorps] Ubah auto approve",{type:"config",autoapprove:cfg});})});
+ // 9 monitor
+ var per=d.aktivitas_per_hari||{},hari=Object.keys(per).sort().slice(-7);
+ var maks=Math.max.apply(null,hari.map(function(h){return per[h]}).concat([1]));
+ document.getElementById("monitor").innerHTML=hari.length
+  ?'<div class="bars">'+hari.map(function(h){return '<div class="bar" style="height:'+Math.max(8,per[h]/maks*100)+'%"><span>'+per[h]+'</span></div>'}).join("")+'</div>'
+   +'<div class="barlabels">'+hari.map(function(h){return "<div>"+esc(h.slice(5))+"</div>"}).join("")+"</div>"
+   +'<p class="kecil">Total perintah asli: '+cmds.length+' · selesai '+cmds.filter(function(c){return c.status==="selesai"}).length
+   +' · dikerjakan '+cmds.filter(function(c){return c.status==="dikerjakan"}).length
+   +' · menunggu '+cmds.filter(function(c){return c.status==="menunggu"}).length+'</p>'
+  :"<p class='kecil'>Belum ada aktivitas.</p>";
+ // 10 butuh bos
+ var butuh=cmds.filter(function(c){return c.status==="butuh-bos"});
+ document.getElementById("butuh").innerHTML=butuh.length?butuh.map(function(c){
+  return '<li><div><b>'+esc(nama(c.ke))+'</b><div class="kecil">'+esc(c.tugas)+'</div>'
+   +(c.hasil?'<div class="kecil">'+esc(c.hasil)+'</div>':'')
+   +'<div class="btnrow"><button class="btn" data-approve="'+esc(c.id)+'">Setujui</button>'
+   +'<button class="btn btnstop" data-reject="'+esc(c.id)+'">Tolak</button></div></div>'+pill(c.status)+'</li>'}).join("")
+  :"<li>Tidak ada yang menunggu keputusan bos.</li>";
+ document.querySelectorAll("[data-approve]").forEach(function(b){b.addEventListener("click",function(){
+  kirimIssue("[STARKCorps] Setujui "+b.getAttribute("data-approve"),{type:"approve",target:b.getAttribute("data-approve")})})});
+ document.querySelectorAll("[data-reject]").forEach(function(b){b.addEventListener("click",function(){
+  kirimIssue("[STARKCorps] Tolak "+b.getAttribute("data-reject"),{type:"reject",target:b.getAttribute("data-reject")})})});
 }
+// 5 skill
+document.getElementById("skill").innerHTML=Object.keys(SKILL).map(function(k){
+ return '<article class="card"><h3>'+esc(SKILL[k][0])+'</h3><p class="kecil">'+esc(SKILL[k][1])+'</p>'
+ +'<button class="btn" data-skill="'+k+'">Salin Paket Skill</button><p class="kecil" data-skillmsg="'+k+'"></p></article>'}).join("");
+function salin(teks,msg){function ok(){msg.textContent="Tersalin. Tempel di chat akun tujuan."}
+ function gagal(){msg.textContent="Salin otomatis gagal, salin manual dari kotak teks."}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(teks).then(ok,gagal);
+ else{var t=document.createElement("textarea");t.value=teks;document.body.appendChild(t);t.select();
+  try{document.execCommand("copy");ok()}catch(e){gagal()}t.remove()}}
+document.querySelectorAll("[data-skill]").forEach(function(b){b.addEventListener("click",function(){
+ var k=b.getAttribute("data-skill");salin(SKILL[k][2],document.querySelector('[data-skillmsg="'+k+'"]'))})});
+document.querySelectorAll("[data-text]").forEach(function(t){t.value=PAKET[t.getAttribute("data-text")];t.addEventListener("click",function(){t.select()})});
+document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+ var id=b.getAttribute("data-copy");salin(PAKET[id],document.querySelector('[data-msg="'+id+'"]'))})});
+document.getElementById("kirim").addEventListener("click",function(){
+ var ke=document.getElementById("ke").value,tugas=document.getElementById("tugas").value.trim();
+ var msg=document.getElementById("kirim-msg");
+ if(!tugas){msg.textContent="Tulis perintahnya dulu bos.";return}
+ msg.textContent="GitHub terbuka, tekan Submit new issue di sana. Perintah masuk antrean ±1 menit setelah submit.";
+ kirimIssue("[STARKCorps] Perintah ke "+nama(ke),{type:"perintah",ke:ke,tugas:tugas});});
+document.querySelectorAll("[data-stop]").forEach(function(b){b.addEventListener("click",function(){
+ var ke=b.getAttribute("data-stop");
+ if(confirm("STOP darurat "+nama(ke)+"? GitHub terbuka, tekan Submit untuk mengirim.")){
+  kirimIssue("[STARKCorps] STOP "+nama(ke),{type:"stop",ke:ke});}})});
 var sisa=30;
 function muat(){fetch("status.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render)
  .catch(function(){document.getElementById("sinkron").textContent="Sinkron terakhir: gagal memuat, coba lagi otomatis";});sisa=30;}
 muat();setInterval(muat,30000);
 setInterval(function(){sisa--;document.getElementById("hitung").textContent="refresh "+Math.max(sisa,0)+" dtk";},1000);
-document.querySelectorAll("[data-text]").forEach(function(t){t.value=PAKET[t.getAttribute("data-text")];t.addEventListener("click",function(){t.select()})});
-document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var id=b.getAttribute("data-copy");var m=document.querySelector('[data-msg="'+id+'"]');
- function ok(){m.textContent="Paket setup tersalin. Tempel di chat akun itu, kirim."}
- function gagal(){m.textContent="Salin otomatis gagal, tekan lama kotak teks lalu salin manual."}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PAKET[id]).then(ok,gagal)}
- else{var t=document.querySelector('[data-text="'+id+'"]');t.select();try{document.execCommand("copy");ok()}catch(e){gagal()}}})});
 </script></body></html>
