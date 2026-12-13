@@ -192,7 +192,7 @@ document.querySelectorAll("[data-stop]").forEach(function(b){b.addEventListener(
  if(confirm("STOP darurat "+nama(ke)+"? GitHub terbuka, tekan Submit untuk mengirim.")){
   kirimIssue("[STARKCorps] STOP "+nama(ke),{type:"stop",ke:ke});}})});
 var sisa=30;
-function muat(){fetch("status.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render)
+function muat(){fetch("https://raw.githubusercontent.com/Arif201501/starkcorps-status/main/status.json?cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(render)
  .catch(function(){document.getElementById("sinkron").textContent="Sinkron terakhir: gagal memuat, coba lagi otomatis";});sisa=30;}
 muat();setInterval(muat,30000);
 setInterval(function(){sisa--;document.getElementById("hitung").textContent="refresh "+Math.max(sisa,0)+" dtk";},1000);
